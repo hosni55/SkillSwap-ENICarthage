@@ -1,0 +1,39 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .brand {
+        text-decoration: none;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        font-size: 1.2rem;
+    }
+
+    .spacer {
+        flex: 1 1 auto;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 8px;
+        margin-right: 16px;
+
+        @media (max-width: 768px) {
+            display: none; // Hide on mobile for now (would add hamburger menu in real app)
+        }
+
+        a {
+            opacity: 0.9;
+
+            &.active-link {
+                background: rgba(255, 255, 255, 0.1);
+                opacity: 1;
+            }
+        }
+    }
+}

@@ -1,0 +1,116 @@
+<div class="min-h-screen gradient-enicar-dark flex items-center justify-center p-6 font-sans">
+    <div class="bg-white rounded-2xl p-8 max-w-2xl w-full shadow-2xl">
+        <div class="text-center mb-8">
+            <div class="inline-block bg-white p-2 rounded-xl mb-4 shadow-sm border border-gray-100">
+                <img src="assets/logo-enicar.png" class="w-12 h-12 object-contain" alt="ENIC">
+            </div>
+            <h2 class="text-3xl font-black text-enicar-dark mb-2">{{ 'registerTitle' | translate }}</h2>
+            <p class="text-gray-600">{{ 'registerSubtitle' | translate }}</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-900 mb-2">{{ 'firstName' | translate }}</label>
+                    <input formControlName="firstName" type="text" placeholder="Ahmed"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                        [class.border-red-500]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-900 mb-2">{{ 'lastName' | translate }}</label>
+                    <input formControlName="lastName" type="text" placeholder="Ben Salem"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                        [class.border-red-500]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched">
+                </div>
+            </div>
+
+
+
+            <div>
+                <label class="block text-sm font-bold text-gray-900 mb-2">{{ 'emailLabel' | translate }}</label>
+                <input formControlName="email" type="email"
+                    [placeholder]="selectedUniversity ? 'nom.prenom@' + selectedUniversity.emailDomain : ('emailPlaceholder' | translate)"
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                    [class.border-red-500]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                <p class="text-xs text-gray-500 mt-1">
+                    {{ 'emailNote' | translate }} : &#64;enicar.ucar.tn
+                </p>
+                <div *ngIf="registerForm.get('email')?.errors?.['email']" class="text-red-500 text-xs mt-1">
+                    Invalid email format.
+                </div>
+                <div *ngIf="registerForm.get('email')?.errors?.['invalidDomain']" class="text-red-500 text-xs mt-1">
+                    Must be &#64;enicar.ucar.tn
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-900 mb-2">{{ 'department' | translate }}</label>
+                    <select formControlName="department"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition font-semibold appearance-none bg-white"
+                        [class.border-red-500]="registerForm.get('department')?.invalid && registerForm.get('department')?.touched">
+                        <option value="" disabled selected>{{ 'selectDepartment' | translate }}</option>
+                        <option *ngFor="let dept of dynamicDepartments" [value]="dept.name">
+                            {{ dept.name }}
+                        </option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-900 mb-2">{{ 'year' | translate }}</label>
+                    <select formControlName="year"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition bg-white"
+                        [class.border-red-500]="registerForm.get('year')?.invalid && registerForm.get('year')?.touched">
+                        <option value="" disabled selected>Select Year</option>
+                        <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-900 mb-2">{{ 'password' | translate }}</label>
+                    <input formControlName="password" type="password" placeholder="••••••••"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                        [class.border-red-500]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-900 mb-2">{{ 'confirmPassword' | translate
+                        }}</label>
+                    <input formControlName="confirmPassword" type="password" placeholder="••••••••"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                        [class.border-red-500]="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched">
+                </div>
+            </div>
+
+            <div class="flex items-start">
+                <input formControlName="terms" type="checkbox"
+                    class="mt-1 mr-2 rounded border-gray-300 text-enicar-blue focus:ring-enicar-blue">
+                <span class="text-sm text-gray-600">{{ 'terms' | translate }}</span>
+            </div>
+
+            <div *ngIf="error" class="bg-red-50 border border-red-200 text-red-600 p-3 rounded-lg text-sm">
+                {{ error }}
+            </div>
+
+            <button type="submit" [disabled]="registerForm.invalid || loading"
+                class="w-full py-3 gradient-enicar text-white font-bold rounded-xl hover:shadow-lg hover-scale disabled:opacity-50 disabled:cursor-not-allowed transition">
+                <span *ngIf="!loading">{{ 'createAccount' | translate }}</span>
+                <span *ngIf="loading">Creating Account...</span>
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <p class="text-sm text-gray-600">
+                <span>{{ 'alreadyAccount' | translate }}</span>
+                <a routerLink="/login" class="text-enicar-blue font-semibold hover:underline ml-1 cursor-pointer">{{
+                    'loginLink' | translate }}</a>
+            </p>
+        </div>
+
+        <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
+            <p class="text-sm text-enicar-dark font-semibold">
+                {{ 'validationNote' | translate }}
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,170 @@
+<div class="min-h-screen bg-gray-50/50 pb-20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
+            <div>
+                <h1 class="text-4xl font-black text-slate-900 mb-2 tracking-tighter">{{ 'nav.reports' | translate }}
+                </h1>
+                <p class="text-gray-500 font-medium">{{ 'superAdmin.nationalOverview' | translate }}</p>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button
+                    class="flex items-center space-x-2 px-5 py-3 bg-white border border-gray-100 rounded-2xl shadow-sm text-gray-600 font-bold hover:text-slate-900 transition">
+                    <lucide-icon [img]="Filter" class="w-5 h-5"></lucide-icon>
+                    <span>{{ 'home.filterBtn' | translate }}</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-5 py-3 bg-slate-900 text-white rounded-2xl shadow-xl font-bold hover:bg-slate-800 transition">
+                    <lucide-icon [img]="Download" class="w-5 h-5"></lucide-icon>
+                    <span>Export PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <div *ngIf="!isLoading; else loading" class="space-y-12">
+            <!-- Top Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-xl shadow-gray-200/50 group hover:-translate-y-1 transition duration-300">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 bg-cyan-50 rounded-2xl flex items-center justify-center text-cyan-600">
+                            <lucide-icon [img]="Users" class="w-7 h-7"></lucide-icon>
+                        </div>
+                        <div class="flex items-center space-x-1 text-green-500 text-xs font-black">
+                            <span>+12%</span>
+                            <lucide-icon [img]="TrendingUp" class="w-3 h-3"></lucide-icon>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 mb-1">{{ report?.totalStudents }}</div>
+                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest">{{
+                        'superAdmin.totalStudents' | translate }}</div>
+                </div>
+
+                <div
+                    class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-xl shadow-gray-200/50 group hover:-translate-y-1 transition duration-300">
+                    <div class="flex items-start justify-between mb-6">
+                        <div
+                            class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600">
+                            <lucide-icon [img]="BookOpen" class="w-7 h-7"></lucide-icon>
+                        </div>
+                        <div class="flex items-center space-x-1 text-green-500 text-xs font-black">
+                            <span>+18%</span>
+                            <lucide-icon [img]="TrendingUp" class="w-3 h-3"></lucide-icon>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 mb-1">{{ report?.totalSessions }}</div>
+                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest">{{
+                        'superAdmin.totalSessions' | translate }}</div>
+                </div>
+
+                <div
+                    class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-xl shadow-gray-200/50 group hover:-translate-y-1 transition duration-300">
+                    <div class="flex items-start justify-between mb-6">
+                        <div
+                            class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600">
+                            <lucide-icon [img]="Award" class="w-7 h-7"></lucide-icon>
+                        </div>
+                        <div class="flex items-center space-x-1 text-green-500 text-xs font-black">
+                            <span>+5%</span>
+                            <lucide-icon [img]="TrendingUp" class="w-3 h-3"></lucide-icon>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 mb-1">{{ report?.totalSkills }}</div>
+                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest">{{
+                        'landing.availableSkills' | translate }}</div>
+                </div>
+
+                <div
+                    class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-xl shadow-gray-200/50 group hover:-translate-y-1 transition duration-300">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center text-white">
+                            <lucide-icon [img]="BarChart3" class="w-7 h-7"></lucide-icon>
+                        </div>
+                        <div class="flex items-center space-x-1 text-green-500 text-xs font-black">
+                            <span>Optimal</span>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 mb-1">{{ report?.averageEngagementRate }}%</div>
+                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest">{{
+                        'superAdmin.globalRating' | translate }}</div>
+                </div>
+            </div>
+
+            <!-- University Engagement Table -->
+            <div class="bg-white rounded-[40px] border border-gray-100 shadow-xl shadow-gray-200/50 overflow-hidden">
+                <div class="p-8 border-b border-gray-100">
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">{{
+                        'superAdmin.participatingSchoolsTitle' | translate }}</h3>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-gray-50/50">
+                                <th class="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest">{{
+                                    'contest.university' | translate }}</th>
+                                <th
+                                    class="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest text-center">
+                                    {{ 'common.active' | translate }}</th>
+                                <th
+                                    class="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest text-center">
+                                    Sessions</th>
+                                <th
+                                    class="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest text-center">
+                                    {{ 'superAdmin.engagement' | translate }}</th>
+                                <th
+                                    class="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr *ngFor="let uni of report?.universityEngagement"
+                                class="group hover:bg-gray-50 transition duration-300">
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center space-x-4">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center font-black text-slate-400 group-hover:bg-white group-hover:shadow-lg transition">
+                                            <lucide-icon [img]="GraduationCap" class="w-6 h-6"></lucide-icon>
+                                        </div>
+                                        <div class="text-lg font-black text-slate-900 tracking-tight">{{
+                                            uni.universityName }}</div>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <div class="text-lg font-black text-slate-900">{{ uni.studentCount }}</div>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <div class="text-lg font-black text-slate-900">{{ uni.sessionCount }}</div>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <div class="inline-flex items-center space-x-1 font-black text-green-500">
+                                        <span>+{{ uni.growthRate }}%</span>
+                                        <lucide-icon [img]="TrendingUp" class="w-4 h-4"></lucide-icon>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6 text-right">
+                                    <button
+                                        class="p-3 bg-gray-100 text-slate-700 rounded-xl hover:bg-slate-900 hover:text-white transition group/btn">
+                                        <lucide-icon [img]="ArrowUpRight"
+                                            class="w-5 h-5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition"></lucide-icon>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <ng-template #loading>
+            <div class="space-y-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div *ngFor="let i of [1,2,3,4]" class="bg-white h-40 rounded-[32px] animate-pulse"></div>
+                </div>
+                <div class="bg-white h-96 rounded-[40px] animate-pulse"></div>
+            </div>
+        </ng-template>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+{
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test.registration.debug@enicar.ucar.tn",
+    "password": "password123",
+    "studentId": "TEST123",
+    "universityId": 1,
+    "department": "IT",
+    "year": "1"
+}

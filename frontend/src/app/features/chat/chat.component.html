@@ -1,0 +1,59 @@
+<div class="chat-container">
+    <!-- Sidebar -->
+    <div class="chat-sidebar">
+        <div class="sidebar-header">
+            <h2>Conversations</h2>
+        </div>
+        <div class="user-list">
+            <div *ngFor="let user of users" class="user-item" [class.active]="selectedUser?.id === user.id"
+                (click)="selectUser(user)">
+                <div class="user-avatar">
+                    {{ user.fullName.charAt(0) }}
+                </div>
+                <div class="user-info">
+                    <span class="user-name">{{ user.fullName }}</span>
+                    <span class="user-university">{{ user.universityName }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="chat-main" *ngIf="selectedUser; else noSelectedUser">
+        <div class="chat-header">
+            <div class="user-avatar">{{ selectedUser.fullName.charAt(0) }}</div>
+            <div class="user-details">
+                <h3>{{ selectedUser.fullName }}</h3>
+                <p>{{ selectedUser.universityName }}</p>
+            </div>
+        </div>
+
+        <div class="chat-messages" #scrollContainer>
+            <div *ngFor="let msg of messages" class="message-wrapper"
+                [class.mine]="msg.senderId === currentUser.userId">
+                <div class="message-bubble">
+                    <p class="message-content">{{ msg.content }}</p>
+                    <span class="message-time">{{ msg.timestamp | date:'shortTime' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" placeholder="Type a message..."
+                class="chat-input">
+            <button (click)="sendMessage()" class="send-btn" [disabled]="!newMessage.trim()">
+                <span class="material-icons">send</span>
+            </button>
+        </div>
+    </div>
+
+    <ng-template #noSelectedUser>
+        <div class="no-chat-selected">
+            <div class="empty-state">
+                <span class="material-icons big-icon">chat</span>
+                <h3>Select a user to start swapping skills!</h3>
+                <p>Your messages are real-time and secure.</p>
+            </div>
+        </div>
+    </ng-template>
+</div>

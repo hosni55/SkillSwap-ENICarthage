@@ -1,0 +1,103 @@
+<div class="dialog-container bg-white rounded-3xl overflow-hidden shadow-2xl scale-in">
+    <!-- Header -->
+    <div class="gradient-enicar p-8 text-white relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+        <div class="relative z-10 flex items-center space-x-4">
+            <div
+                class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-2xl font-black border border-white/20 shadow-lg">
+                {{ getInitials(data.teacherName) }}
+            </div>
+            <div>
+                <h2 class="text-2xl font-black">{{ 'session.title' | translate }}</h2>
+                <p class="text-blue-100 font-bold opacity-90 uppercase tracking-widest text-xs">Avec {{ data.teacherName
+                    }}</p>
+            </div>
+        </div>
+        <button (click)="onCancel()"
+            class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors text-xl">✕</button>
+    </div>
+
+    <form [formGroup]="bookingForm" class="p-8 space-y-8 max-h-[70vh] overflow-y-auto">
+
+        <!-- Date Selection -->
+        <div class="space-y-3">
+            <label class="block text-sm font-black text-slate-800 uppercase tracking-wider">{{ 'session.date' |
+                translate }}</label>
+            <div class="relative group">
+                <input [matDatepicker]="picker" formControlName="date" (click)="picker.open()" readonly
+                    class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl p-4 pl-12 text-slate-900 font-black outline-none group-hover:border-enicar-blue focus:border-enicar-blue transition-all cursor-pointer">
+                <div
+                    class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-hover:text-enicar-blue transition-colors">
+                    📅</div>
+                <mat-datepicker #picker></mat-datepicker>
+            </div>
+        </div>
+
+        <!-- Time Selection -->
+        <div class="space-y-3">
+            <label class="block text-sm font-black text-slate-800 uppercase tracking-wider">{{ 'session.time' |
+                translate }}</label>
+            <div class="grid grid-cols-4 gap-3">
+                <button type="button" *ngFor="let time of times" (click)="selectTime(time)"
+                    [class]="bookingForm.get('time')?.value === time ? 'bg-enicar-blue text-white shadow-lg shadow-blue-200 border-enicar-blue' : 'bg-gray-50 text-slate-600 border-gray-100 hover:border-enicar-blue'"
+                    class="p-3 rounded-xl border-2 font-black transition-all text-sm">
+                    {{ time }}
+                </button>
+            </div>
+            <div *ngIf="bookingForm.get('time')?.touched && bookingForm.get('time')?.invalid"
+                class="text-red-500 text-[10px] font-black uppercase">
+                Veuillez choisir une heure
+            </div>
+        </div>
+
+        <!-- Fixed Duration -->
+        <div
+            class="bg-blue-50 border-2 border-blue-100 rounded-2xl p-5 flex items-center justify-between group hover:border-enicar-blue transition-colors">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm">⏱️</div>
+                <div>
+                    <div class="text-sm font-black text-slate-900">1 Heure de session</div>
+                    <div class="text-[10px] font-bold text-slate-500 uppercase">Durée fixe standard</div>
+                </div>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-xl font-black text-enicar-blue text-xs shadow-sm shadow-blue-100">
+                1 CREDIT
+            </div>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="space-y-3">
+            <label class="block text-sm font-black text-slate-800 uppercase tracking-wider">{{ 'session.mode' |
+                translate }}</label>
+            <div class="grid grid-cols-2 gap-4">
+                <button type="button" *ngFor="let m of modes" (click)="selectMode(m.value)"
+                    [class]="bookingForm.get('mode')?.value === m.value ? 'bg-blue-50 border-enicar-blue' : 'bg-gray-50 border-gray-100 hover:border-enicar-blue'"
+                    class="p-5 border-2 rounded-2xl text-center group transition-all">
+                    <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">{{ m.icon }}</div>
+                    <div class="font-black text-slate-900">{{ m.label }}</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="space-y-3">
+            <label class="block text-sm font-black text-slate-800 uppercase tracking-wider">{{ 'session.notes' |
+                translate }}</label>
+            <textarea formControlName="note" rows="3"
+                class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl p-4 text-slate-900 font-medium outline-none hover:border-enicar-blue focus:border-enicar-blue transition-all"
+                placeholder="Précisez vos besoins pour cette session..."></textarea>
+        </div>
+    </form>
+
+    <!-- Actions -->
+    <div class="p-8 bg-gray-50 border-t border-gray-100 flex items-center space-x-4">
+        <button (click)="onCancel()"
+            class="flex-1 px-8 py-4 border-2 border-gray-200 rounded-2xl font-black text-gray-500 hover:bg-white transition-all uppercase tracking-widest text-xs">
+            Annuler
+        </button>
+        <button (click)="onSubmit()" [disabled]="bookingForm.invalid"
+            class="flex-[2] px-8 py-4 gradient-enicar text-white font-black rounded-2xl hover:shadow-2xl hover-scale transition-all uppercase tracking-widest text-xs shadow-lg shadow-blue-200 disabled:opacity-50 disabled:scale-100">
+            Confirmer la session →
+        </button>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="add-skill-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>
+                {{ type === 'teach' ? 'Share a Skill' : 'Learn a Skill' }}
+            </mat-card-title>
+            <mat-card-subtitle>
+                {{ type === 'teach' ? 'Help others learn and earn credits.' : 'Find the best tutors for your goals.' }}
+            </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <form [formGroup]="skillForm" (ngSubmit)="onSubmit()">
+
+                <!-- Title Input -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Skill Name</mat-label>
+                    <input matInput formControlName="title" placeholder="e.g. Graphic Design">
+                    <mat-hint>Start typing to see existing skills</mat-hint>
+                </mat-form-field>
+
+                <!-- Category Select -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Category</mat-label>
+                    <mat-select formControlName="category">
+                        <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <!-- Proficiency Radio -->
+                <div class="proficiency-section">
+                    <label>Proficiency Level:</label>
+                    <mat-radio-group formControlName="proficiency">
+                        <mat-radio-button value="BEGINNER">Beginner</mat-radio-button>
+                        <mat-radio-button value="INTERMEDIATE">Intermediate</mat-radio-button>
+                        <mat-radio-button value="ADVANCED">Advanced</mat-radio-button>
+                        <mat-radio-button value="EXPERT">Expert</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+
+                <!-- Description -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="4"
+                        placeholder="Briefly describe what you offer or what you want to learn..."></textarea>
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" type="submit" [disabled]="skillForm.invalid"
+                    class="full-width">
+                    {{ type === 'teach' ? 'Start Teaching' : 'Start Learning' }}
+                </button>
+
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --enicar-blue: #0052A5;
+    --enicar-dark: #003366;
+    --enicar-light: #00A8E8;
+    --admin-slate: #1e293b;
+    --admin-slate-light: #334155;
+}
+
+.login-card {
+    box-shadow: 0 20px 60px rgba(0, 82, 165, 0.2);
+}
+
+
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    @apply bg-gray-50 text-gray-900;
+}
+
+.gradient-enicar {
+    background: linear-gradient(135deg, #0052A5 0%, #00A8E8 100%);
+}
+
+.gradient-enicar-dark {
+    background: linear-gradient(135deg, #003366 0%, #0052A5 100%);
+}
+
+
+@layer utilities {
+    .hover-scale {
+        @apply transition-all duration-300 ease-out;
+
+        &:hover {
+            @apply -translate-y-1 shadow-xl;
+        }
+    }
+
+    .modal-backdrop {
+        backdrop-filter: blur(4px);
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.toast-enter {
+    animation: slideInRight 0.3s ease-out;
+}
+
+.animate-spin-slow {
+    animation: spin 3s linear infinite;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0052A5;
+    border-radius: 4px;
+
+    &:hover {
+        background: #003366;
+    }
+}

@@ -1,0 +1,68 @@
+.platform-container {
+    padding: 32px;
+    background-color: #f8fafc;
+    min-height: calc(100vh - 64px);
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+
+        .title-section {
+            h1 {
+                margin: 0;
+                font-size: 2rem;
+                font-weight: 800;
+                color: #1e293b;
+            }
+
+            p {
+                margin: 4px 0 0;
+                color: #64748b;
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+
+        .stat-card {
+            border: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+
+            &:hover {
+                transform: translateY(-4px);
+            }
+
+            .stat-value {
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #1e293b;
+                margin-top: 16px;
+            }
+        }
+    }
+
+    .management-section {
+        .main-card {
+            border: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            .tab-content {
+                padding: 32px;
+                min-height: 300px;
+                color: #64748b;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    }
+}

@@ -1,0 +1,350 @@
+<div class="min-h-screen bg-gray-50 pt-20"> <!-- Added padding for fixed navbar -->
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Welcome Banner -->
+        <div class="gradient-enicar rounded-3xl p-8 text-white mb-8 shadow-xl relative overflow-hidden group">
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-3xl -mr-20 -mt-20 rounded-full transition-transform group-hover:scale-110">
+            </div>
+            <div class="flex items-center justify-between relative z-10">
+                <div>
+                    <h2 class="text-4xl font-black mb-2 animate-fade-in">Hello {{user?.fullName || 'Student'}}! 👋</h2>
+                    <p class="text-blue-100 text-lg font-medium opacity-90">
+                        {{ user?.role === 'UNIVERSITY_ADMIN' ? 'Manage your university platform with ease' : 'Ready to
+                        learn something new today?' }}
+                    </p>
+                </div>
+                <img src="assets/logo-enicar.png"
+                    class="hidden md:block w-24 h-24 opacity-30 animate-bounce-slow object-contain" alt="ENIC">
+            </div>
+        </div>
+
+        <!-- Admin Quick Tasks (University Admin only) -->
+        <div *ngIf="user?.role === 'UNIVERSITY_ADMIN'"
+            class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 animate-fade-in">
+            <!-- User Approvals -->
+            <div
+                class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-enicar-blue hover:shadow-xl transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center">
+                        <span class="mr-2">👥</span> Pending Users
+                    </h3>
+                    <span
+                        class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-black">{{pendingUsers.length}}
+                        TASKS</span>
+                </div>
+                <div class="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                    <div *ngFor="let pUser of pendingUsers"
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition group">
+                        <div>
+                            <div class="font-bold text-gray-900">{{pUser.fullName}}</div>
+                            <div class="text-xs text-gray-500 font-medium">{{pUser.email}}</div>
+                        </div>
+                        <button (click)="approveUser(pUser.id)"
+                            class="px-4 py-1.5 bg-enicar-blue text-white text-xs font-black rounded-lg hover:shadow-lg hover-scale transition-all">APPROVE</button>
+                    </div>
+                    <div *ngIf="pendingUsers.length === 0" class="text-center py-8 text-gray-400">
+                        <div class="text-3xl mb-2">✨</div>
+                        <p class="text-sm font-medium">All clear! No pending approvals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session Moderation -->
+            <div
+                class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-yellow-400 hover:shadow-xl transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center">
+                        <span class="mr-2">🛡️</span> Session Moderation
+                    </h3>
+                    <span
+                        class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-black">{{sessionsToModerate.length}}
+                        TASKS</span>
+                </div>
+                <div class="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                    <div *ngFor="let session of sessionsToModerate"
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition group">
+                        <div>
+                            <div class="font-bold text-gray-900">{{session.skillTitle}}</div>
+                            <div class="text-xs text-gray-500 font-medium font-medium">by {{session.teacherName}}</div>
+                        </div>
+                        <button (click)="approveSession(session.id)"
+                            class="px-4 py-1.5 bg-yellow-500 text-white text-xs font-black rounded-lg hover:shadow-lg hover-scale transition-all">REVIEW</button>
+                    </div>
+                    <div *ngIf="sessionsToModerate.length === 0" class="text-center py-8 text-gray-400">
+                        <div class="text-3xl mb-2">🛡️</div>
+                        <p class="text-sm font-medium">No sessions require moderation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            <div
+                class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition hover-scale border-b-4 border-blue-500">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-4xl">💰</div>
+                </div>
+                <div class="text-3xl font-black text-gray-900 mb-1">{{user?.credits || 0}}</div>
+                <div class="text-xs text-gray-500 font-black uppercase tracking-widest">Credits</div>
+            </div>
+            <div
+                class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition hover-scale border-b-4 border-indigo-500">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-4xl">📚</div>
+                </div>
+                <div class="text-3xl font-black text-gray-900 mb-1">{{upcomingSessions.length}}</div>
+                <div class="text-xs text-gray-500 font-black uppercase tracking-widest">Sessions</div>
+            </div>
+            <div
+                class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition hover-scale border-b-4 border-yellow-500">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-4xl">⭐</div>
+                </div>
+                <div class="text-3xl font-black text-gray-900 mb-1">{{user?.averageRating || 0 | number:'1.1-1'}}</div>
+                <div class="text-xs text-gray-500 font-black uppercase tracking-widest">Avg. Rating</div>
+            </div>
+            <div
+                class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition hover-scale border-b-4 border-purple-500">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-4xl">🕐</div>
+                </div>
+                <div class="text-3xl font-black text-gray-900 mb-1">{{user?.totalSessions || 0}}</div>
+                <div class="text-xs text-gray-500 font-black uppercase tracking-widest">Learning Hours</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Browse Skills & Upcoming -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Browse Skills -->
+                <div class="bg-white rounded-2xl p-8 shadow-md border-t-8 border-enicar-blue">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h3 class="text-2xl font-black text-gray-900">🔍 Browse Skills</h3>
+                            <p class="text-sm text-gray-500 font-medium">Find your next mentor at ENICarthage</p>
+                        </div>
+                        <a routerLink="/skills"
+                            class="text-enicar-blue font-black text-sm hover:underline tracking-tight">VIEW ALL →</a>
+                    </div>
+
+                    <div class="relative mb-8">
+                        <input type="text" placeholder="Search for a skill (e.g. Angular, RTOS, Java)..."
+                            class="w-full pl-14 pr-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-enicar-blue focus:bg-white outline-none transition-all font-bold text-gray-700">
+                        <div class="absolute left-5 top-1/2 transform -translate-y-1/2 text-2xl opacity-40">🔎</div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <button
+                            class="px-4 py-2 bg-blue-50 text-blue-700 rounded-xl text-xs font-black hover:bg-blue-100 transition">💻
+                            PROGRAMMING</button>
+                        <button
+                            class="px-4 py-2 bg-green-50 text-green-700 rounded-xl text-xs font-black hover:bg-green-100 transition">🤖
+                            EMBEDDED</button>
+                        <button
+                            class="px-4 py-2 bg-purple-50 text-purple-700 rounded-xl text-xs font-black hover:bg-purple-100 transition">🎨
+                            DESIGN</button>
+                        <button
+                            class="px-4 py-2 bg-orange-50 text-orange-700 rounded-xl text-xs font-black hover:bg-orange-100 transition">🗣️
+                            LANGUAGES</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Dynamic Skill Cards -->
+                        <div *ngFor="let skill of availableSkills" (click)="openBookingModal(skill)"
+                            class="group bg-white border-2 border-gray-50 rounded-2xl p-5 hover:border-enicar-blue hover:shadow-2xl transition-all cursor-pointer relative overflow-hidden">
+                            <div
+                                class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full -mr-12 -mt-12 transition-transform group-hover:scale-150">
+                            </div>
+                            <div class="flex items-start space-x-4 relative z-10">
+                                <div
+                                    class="w-16 h-16 gradient-enicar rounded-2xl flex items-center justify-center text-white font-black text-xl flex-shrink-0 shadow-lg group-hover:rotate-3 transition-transform">
+                                    {{skill.name.substring(0, 1).toUpperCase()}}
+                                </div>
+                                <div class="flex-1">
+                                    <h4
+                                        class="font-black text-gray-900 text-lg group-hover:text-enicar-blue transition-colors line-clamp-1">
+                                        {{skill.name}}</h4>
+
+                                    <div class="space-y-3 mt-2 mb-4">
+                                        <a [routerLink]="['/profile', skill.userId]" (click)="$event.stopPropagation()"
+                                            class="flex items-center space-x-2 bg-slate-50 hover:bg-white border border-transparent hover:border-blue-100 px-2.5 py-1 rounded-xl transition-all w-fit group/tutor shadow-sm">
+                                            <div
+                                                class="w-6 h-6 rounded-full gradient-enicar flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-sm group-hover/tutor:scale-110 transition-transform">
+                                                {{ (skill.userName || 'U').substring(0, 1) | uppercase }}
+                                            </div>
+                                            <span
+                                                class="text-[11px] font-black text-slate-600 group-hover/tutor:text-enicar-blue transition-colors">{{
+                                                skill.userName || 'Tuteur' }}</span>
+                                        </a>
+
+                                        <p
+                                            class="text-[10px] text-gray-400 font-bold uppercase tracking-widest leading-none">
+                                            {{ skill.category }}</p>
+                                    </div>
+                                    <div class="flex items-center justify-between mt-auto">
+                                        <div class="flex items-center bg-blue-50 px-2 py-1 rounded-lg">
+                                            <span class="text-enicar-blue text-[10px] font-black">💰 1 CREDIT</span>
+                                        </div>
+                                        <button
+                                            class="bg-gray-900 text-white text-[10px] font-black px-4 py-2 rounded-lg group-hover:bg-enicar-blue transition-colors shadow-lg shadow-gray-200">BOOK
+                                            NOW</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="skill.description" class="mt-4 pt-4 border-t border-gray-50">
+                                <p class="text-[11px] text-gray-500 font-medium line-clamp-2 leading-relaxed italic">
+                                    "{{skill.description}}"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Sessions -->
+                <div class="bg-white rounded-2xl p-8 shadow-md border-t-8 border-indigo-500">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h3 class="text-2xl font-black text-gray-900">📅 Upcoming Sessions</h3>
+                            <p class="text-sm text-gray-500 font-medium">Your schedule for this week</p>
+                        </div>
+                    </div>
+
+                    <div *ngIf="upcomingSessions.length > 0; else noSessions" class="space-y-4">
+                        <div *ngFor="let session of upcomingSessions"
+                            class="bg-gray-50/50 border-2 border-transparent hover:border-indigo-200 hover:bg-white rounded-2xl p-5 hover:shadow-xl transition-all group">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-start space-x-4">
+                                    <div
+                                        class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 font-black text-xl flex-shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                        {{session.skillTitle.substring(0, 1).toUpperCase()}}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-black text-gray-900 text-lg">{{session.skillTitle}}</h4>
+                                        <p class="text-sm text-gray-500 font-bold">with {{session.teacherName}}</p>
+                                        <div class="flex items-center space-x-4 mt-3">
+                                            <span
+                                                class="flex items-center text-xs font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+                                                <span class="mr-1">📅</span> {{session.scheduledTime | date:'MMM d, h:mm
+                                                a'}}
+                                            </span>
+                                            <span
+                                                class="flex items-center text-xs font-black text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                                                <span class="mr-1">⏱️</span> {{session.durationMinutes}} MIN
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end space-y-2">
+                                    <span
+                                        class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-black uppercase tracking-widest rounded-full shadow-sm">{{session.status}}</span>
+                                    <button
+                                        class="text-indigo-600 hover:text-indigo-800 text-xs font-black transition-colors">JOIN
+                                        →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #noSessions>
+                        <div
+                            class="text-center py-16 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200 border-spacing-4">
+                            <div class="text-5xl mb-4">🎐</div>
+                            <p class="text-gray-500 font-black uppercase tracking-widest text-sm mb-4">No sessions
+                                scheduled</p>
+                            <button routerLink="/skills"
+                                class="px-6 py-3 bg-indigo-600 text-white font-black rounded-xl hover:shadow-xl hover-scale transition-all">RESERVE
+                                A SESSION</button>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+
+            <!-- Right Column: Quick Actions & Recommended -->
+            <div class="space-y-8">
+                <div class="gradient-enicar rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden group">
+                    <div
+                        class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700">
+                    </div>
+                    <h3 class="text-2xl font-black mb-6 flex items-center relative z-10">
+                        <span class="mr-2">⚡</span> Quick Actions
+                    </h3>
+                    <div class="space-y-4 relative z-10">
+                        <button routerLink="/teach"
+                            class="w-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-left transition-all hover-scale group">
+                            <div class="flex items-center">
+                                <span
+                                    class="bg-white/20 p-3 rounded-xl text-2xl mr-4 group-hover:scale-110 transition-transform">📚</span>
+                                <div>
+                                    <div class="font-black text-lg">Teach a Skill</div>
+                                    <div class="text-xs font-medium text-blue-100 opacity-80 uppercase tracking-wider">
+                                        Share your knowledge</div>
+                                </div>
+                            </div>
+                        </button>
+                        <button routerLink="/sessions"
+                            class="w-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-left transition-all hover-scale group">
+                            <div class="flex items-center">
+                                <span
+                                    class="bg-white/20 p-3 rounded-xl text-2xl mr-4 group-hover:scale-110 transition-transform">📋</span>
+                                <div>
+                                    <div class="font-black text-lg">My Sessions</div>
+                                    <div class="text-xs font-medium text-blue-100 opacity-80 uppercase tracking-wider">
+                                        View your history</div>
+                                </div>
+                            </div>
+                        </button>
+                        <button routerLink="/profile"
+                            class="w-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-left transition-all hover-scale group">
+                            <div class="flex items-center">
+                                <span
+                                    class="bg-white/20 p-3 rounded-xl text-2xl mr-4 group-hover:scale-110 transition-transform">👤</span>
+                                <div>
+                                    <div class="font-black text-lg">Edit Profile</div>
+                                    <div class="text-xs font-medium text-blue-100 opacity-80 uppercase tracking-wider">
+                                        Update preferences</div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-3xl p-8 shadow-md border-b-8 border-gray-100 hover:border-enicar-blue transition-colors">
+                    <h3 class="text-2xl font-black text-gray-900 mb-6 flex items-center">
+                        <span class="mr-2">💡</span> Recommended
+                    </h3>
+                    <div class="space-y-5">
+                        <div *ngFor="let skill of recommendedSkills" (click)="openBookingModal(skill)"
+                            class="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-enicar-blue hover:bg-white hover:shadow-xl transition-all cursor-pointer group">
+                            <div
+                                class="w-12 h-12 gradient-enicar rounded-xl flex items-center justify-center text-white font-black text-xs flex-shrink-0 group-hover:rotate-6 transition-transform">
+                                {{skill.name.substring(0, 1).toUpperCase()}}
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-black text-gray-900 group-hover:text-enicar-blue transition-colors">
+                                    {{skill.name}}</h4>
+                                <div class="flex items-center space-x-2">
+                                    <p
+                                        class="text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full uppercase tracking-tighter">
+                                        {{skill.category}}</p>
+                                    <div class="flex items-center bg-yellow-50 px-2 py-0.5 rounded-full">
+                                        <span class="text-yellow-600 text-[9px] font-black">⭐
+                                            {{skill.averageRating}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="recommendedSkills.length === 0" class="text-center py-8 text-gray-400">
+                            <div class="text-3xl mb-2">🔎</div>
+                            <p class="text-xs font-black uppercase tracking-widest">Finding matches...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-booking-modal [isOpen]="isBookingModalOpen" [skill]="selectedSkill" (closeEvent)="closeBookingModal()"
+    (confirmEvent)="confirmBooking()">
+</app-booking-modal>

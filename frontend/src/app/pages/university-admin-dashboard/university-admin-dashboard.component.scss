@@ -1,0 +1,64 @@
+.admin-container {
+    padding: 32px;
+    background-color: #f8fafc;
+    min-height: calc(100vh - 64px);
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+
+        .title-section {
+            h1 {
+                margin: 0;
+                font-size: 2rem;
+                font-weight: 800;
+                color: #1e293b;
+            }
+
+            p {
+                margin: 4px 0 0;
+                color: #64748b;
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    .dashboard-content {
+        .main-card {
+            border: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            mat-card-header {
+                margin-bottom: 24px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+
+                table {
+                    width: 100%;
+                }
+            }
+
+            .empty-state {
+                padding: 64px;
+                text-align: center;
+                color: #94a3b8;
+
+                mat-icon {
+                    font-size: 64px;
+                    height: 64px;
+                    width: 64px;
+                    margin-bottom: 16px;
+                }
+
+                p {
+                    font-size: 1.2rem;
+                    margin: 0;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,419 @@
+﻿node.exe : - Building...
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified 
+   : (- Building...:String) [], RemoteExc  
+  eption
+    + FullyQualifiedErrorId : NativeComman 
+   dError
+ 
+
+Application bundle generation failed. [6.275 seconds]
+
+Γû▓ [WARNING] NG8107: The left side of 
+this optional chain operation does not 
+include 'null' or 'undefined' in its type, 
+therefore the '?.' operator can be 
+replaced with the '.' operator. [plugin 
+angular-compiler]
+
+    src/app/pages/platform-owner-dashboard/
+platform-owner-dashboard.component.html:146
+:47:
+      146 Γöé                              
+   {{school.name?.charAt(0) || 'U'}}
+          Γò╡                              
+                  ~~~~~~
+
+  Error occurs in the template of 
+component PlatformOwnerDashboardComponent.
+
+    src/app/pages/platform-owner-dashboard/
+platform-owner-dashboard.component.ts:15:15
+:
+      15 Γöé   templateUrl: './platform-own
+er-dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Γû▓ [WARNING] NG8107: The left side of 
+this optional chain operation does not 
+include 'null' or 'undefined' in its type, 
+therefore the '?.' operator can be 
+replaced with the '.' operator. [plugin 
+angular-compiler]
+
+    src/app/pages/university-admin-dashboar
+d/university-admin-dashboard.component.html
+:139:49:
+      139 Γöé                              
+   {{user.fullName?.charAt(0) || 'U'}}
+          Γò╡                              
+                    ~~~~~~
+
+  Error occurs in the template of 
+component 
+UniversityAdminDashboardComponent.
+
+    src/app/pages/university-admin-dashboar
+d/university-admin-dashboard.component.ts:1
+6:17:
+      16 Γöé     templateUrl: './university
+-admin-dashboard.component.html',
+         Γò╡                  ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'fullName' does 
+not exist on type 
+'AuthenticationResponse'. [plugin 
+angular-compiler]
+
+    src/app/components/navbar/navbar.compon
+ent.html:61:51:
+      61 Γöé ...                           
+   {{currentUser?.fullName?.charAt(0)}}
+         Γò╡                               
+                  ~~~~~~~~
+
+  Error occurs in the template of 
+component NavbarComponent.
+
+    src/app/components/navbar/navbar.compon
+ent.ts:17:17:
+      17 Γöé     templateUrl: 
+'./navbar.component.html',
+         Γò╡                  
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'fullName' does 
+not exist on type 
+'AuthenticationResponse'. [plugin 
+angular-compiler]
+
+    src/app/components/navbar/navbar.compon
+ent.html:63:97:
+      63 Γöé ...t-sm font-semibold text-gra
+y-700">{{currentUser?.fullName}}</span>
+         Γò╡                               
+                      ~~~~~~~~
+
+  Error occurs in the template of 
+component NavbarComponent.
+
+    src/app/components/navbar/navbar.compon
+ent.ts:17:17:
+      17 Γöé     templateUrl: 
+'./navbar.component.html',
+         Γò╡                  
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'Trophy' does not 
+exist on type 'DashboardComponent'. 
+[plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:16:48:
+      16 Γöé ...         <lucide-icon 
+[img]="Trophy" class="w-5 h-5 
+text-yellow...
+         Γò╡                               
+  ~~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'Sparkles' does 
+not exist on type 'DashboardComponent'. 
+[plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:52:52:
+      52 Γöé ...        <lucide-icon 
+[img]="Sparkles" class="w-5 h-5 
+text-cyan-...
+         Γò╡                               
+ ~~~~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'title' does not 
+exist on type 'SessionDTO'. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:86:54:
+      86 Γöé                               
+  {{upcomingSessions[0].title}}</h4>
+         Γò╡                               
+                        ~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'name' does not 
+exist on type 'SkillDTO'. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:163:40:
+      163 Γöé ...                     
+{{skill.name.includes('Soft') ? 'Soft 
+Ski...
+          Γò╡                              
+   ~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'credits' does not 
+exist on type 'SkillDTO'. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:167:46:
+      167 Γöé                              
+   <span>{{skill.credits || 10}}</span>
+          Γò╡                              
+                 ~~~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'name' does not 
+exist on type 'SkillDTO'. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:172:92:
+      172 Γöé ...t-lg font-black 
+text-slate-800 mb-2 
+truncate">{{skill.name}}</h4>
+          Γò╡                              
+                            ~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'userName' does 
+not exist on type 'SkillDTO'. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:176:40:
+      176 Γöé                              
+   {{skill.userName?.charAt(0) || 'U'}}
+          Γò╡                              
+           ~~~~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG9: Property 'userName' does 
+not exist on type 'SkillDTO'. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.html:178:93:
+      178 Γöé ...="text-xs text-gray-500 
+font-medium truncate">{{skill.userName ||
+          Γò╡                              
+                            ~~~~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:20:15:
+      20 Γöé   templateUrl: 
+'./dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'getAllSkills' 
+does not exist on type 'SkillService'. 
+[plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:85:22:
+      85 Γöé     this.skillService.getAllSk
+ills().subscribe(skills => {
+         Γò╡                       
+~~~~~~~~~~~~
+
+
+X [ERROR] TS7006: Parameter 'skills' 
+implicitly has an 'any' type. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:85:47:
+      85 Γöé     this.skillService.getAllSk
+ills().subscribe(skills => {
+         Γò╡                               
+                 ~~~~~~
+
+
+X [ERROR] TS7006: Parameter 's' implicitly 
+has an 'any' type. [plugin 
+angular-compiler]
+
+    src/app/pages/dashboard/dashboard.compo
+nent.ts:86:37:
+      86 Γöé       this.allSkills = 
+skills.filter(s => s.userId !== userId);
+         Γò╡                               
+       ^
+
+
+X [ERROR] NG1: Property 'LogOut' does not 
+exist on type 
+'PlatformOwnerDashboardComponent'. Did you 
+mean 'logout'? [plugin angular-compiler]
+
+    src/app/pages/platform-owner-dashboard/
+platform-owner-dashboard.component.html:42:
+36:
+      42 Γöé ...         <lucide-icon 
+[img]="LogOut" class="w-5 
+h-5"></lucide-i...
+         Γò╡                               
+  ~~~~~~
+
+  Error occurs in the template of 
+component PlatformOwnerDashboardComponent.
+
+    src/app/pages/platform-owner-dashboard/
+platform-owner-dashboard.component.ts:15:15
+:
+      15 Γöé   templateUrl: './platform-own
+er-dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unclosed block "" 
+[plugin angular-compiler]
+
+    src/app/pages/register/register.compone
+nt.html:107:47:
+      107 Γöé ...           * Utilise ton 
+mail @{{registerForm.get('university'...
+          Γò╡                              
+    ~~
+
+  Error occurs in the template of 
+component RegisterComponent.
+
+    src/app/pages/register/register.compone
+nt.ts:19:15:
+      19 Γöé   templateUrl: 
+'./register.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Invalid ICU message. 
+Missing '}'. [plugin angular-compiler]
+
+    src/app/pages/register/register.compone
+nt.html:154:6:
+      154 Γöé </div>
+          Γò╡       ^
+
+  Error occurs in the template of 
+component RegisterComponent.
+
+    src/app/pages/register/register.compone
+nt.ts:19:15:
+      19 Γöé   templateUrl: 
+'./register.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected character 
+"EOF" (Do you have an unescaped "{" in 
+your template? Use "{{ '{' }}") to escape 
+it.) [plugin angular-compiler]
+
+    src/app/pages/register/register.compone
+nt.html:154:6:
+      154 Γöé </div>
+          Γò╡       ^
+
+  Error occurs in the template of 
+component RegisterComponent.
+
+    src/app/pages/register/register.compone
+nt.ts:19:15:
+      19 Γöé   templateUrl: 
+'./register.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+

@@ -1,0 +1,126 @@
+﻿node.exe : - Building...
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified 
+   : (- Building...:String) [], RemoteExc  
+  eption
+    + FullyQualifiedErrorId : NativeComman 
+   dError
+ 
+
+Initial chunk files   | Names                              |   Raw size | Estimated transfer size
+main-CUGLQNSK.js      | main                               |  529.71 kB |                94.36 kB
+chunk-AL2R2KY3.js     | -                                  |  272.04 kB |                72.98 kB
+styles-HSWNW4QZ.css   | styles                             |  123.19 kB |                13.18 kB
+chunk-AG53Y6QU.js     | -                                  |   40.55 kB |                 8.21 kB
+polyfills-FFHMD2TL.js | polyfills                          |   33.71 kB |                11.02 kB
+chunk-WHV5KNM2.js     | -                                  |   14.75 kB |                 4.63 kB
+
+                      | Initial total                      | 1013.95 kB |               204.37 kB
+
+Lazy chunk files      | Names                              |   Raw size | Estimated transfer size
+chunk-ICLNNLKV.js     | chat-component                     |   83.03 kB |                22.50 kB
+chunk-O7BHDKVT.js     | platform-owner-dashboard-component |   10.44 kB |                 2.94 kB
+
+Application bundle generation failed. [12.182 seconds]
+
+Γû▓ [WARNING] NG8107: The left side of 
+this optional chain operation does not 
+include 'null' or 'undefined' in its type, 
+therefore the '?.' operator can be 
+replaced with the '.' operator. [plugin 
+angular-compiler]
+
+    src/app/pages/platform-owner-dashboard/
+platform-owner-dashboard.component.html:146
+:47:
+      146 Γöé                              
+   {{school.name?.charAt(0) || 'U'}}
+          Γò╡                              
+                  ~~~~~~
+
+  Error occurs in the template of 
+component PlatformOwnerDashboardComponent.
+
+    src/app/pages/platform-owner-dashboard/
+platform-owner-dashboard.component.ts:15:15
+:
+      15 Γöé   templateUrl: './platform-own
+er-dashboard.component.html',
+         Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Γû▓ [WARNING] NG8107: The left side of 
+this optional chain operation does not 
+include 'null' or 'undefined' in its type, 
+therefore the '?.' operator can be 
+replaced with the '.' operator. [plugin 
+angular-compiler]
+
+    src/app/pages/university-admin-dashboar
+d/university-admin-dashboard.component.html
+:139:49:
+      139 Γöé                              
+   {{user.fullName?.charAt(0) || 'U'}}
+          Γò╡                              
+                    ~~~~~~
+
+  Error occurs in the template of 
+component 
+UniversityAdminDashboardComponent.
+
+    src/app/pages/university-admin-dashboar
+d/university-admin-dashboard.component.ts:1
+6:17:
+      16 Γöé     templateUrl: './university
+-admin-dashboard.component.html',
+         Γò╡                  ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Γû▓ [WARNING] bundle initial exceeded 
+maximum budget. Budget 500.00 kB was not 
+met by 513.95 kB with a total of 1013.95 
+kB.
+
+
+Γû▓ [WARNING] 
+src/app/features/chat/chat.component.scss 
+exceeded maximum budget. Budget 2.00 kB 
+was not met by 2.20 kB with a total of 
+4.20 kB.
+
+
+Γû▓ [WARNING] Module '@stomp/stompjs' used 
+by 'src/app/core/services/chat.service.ts' 
+is not ESM
+
+  CommonJS or AMD dependencies can cause 
+optimization bailouts.
+  For more information see: https://angular
+.io/guide/build#configuring-commonjs-depend
+encies
+
+
+Γû▓ [WARNING] Module 'sockjs-client' used 
+by 'src/app/core/services/chat.service.ts' 
+is not ESM
+
+  CommonJS or AMD dependencies can cause 
+optimization bailouts.
+  For more information see: https://angular
+.io/guide/build#configuring-commonjs-depend
+encies
+
+
+X [ERROR] 
+src/app/features/chat/chat.component.scss 
+exceeded maximum budget. Budget 4.00 kB 
+was not met by 207 bytes with a total of 
+4.20 kB.
+
+

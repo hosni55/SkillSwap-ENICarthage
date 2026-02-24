@@ -1,0 +1,23 @@
+.add-skill-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 16px;
+
+    .proficiency-section {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+            color: rgba(0, 0, 0, 0.6);
+            font-size: 14px;
+        }
+
+        mat-radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+    }
+}
