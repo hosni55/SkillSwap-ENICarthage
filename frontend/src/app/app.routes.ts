@@ -31,6 +31,7 @@ export const routes: Routes = [
             { path: 'sessions', component: SessionsComponent },
             { path: 'profile', component: ProfileComponent },
             { path: 'profile/:id', component: ProfileComponent },
+            { path: 'community', loadComponent: () => import('./pages/community/community.component').then(m => m.CommunityComponent) },
             { path: 'contest', component: ContestComponent },
             { path: 'skills', component: SkillListComponent },
             { path: 'add-skill', component: AddSkillComponent },

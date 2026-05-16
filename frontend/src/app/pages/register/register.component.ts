@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth/auth.service';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, User, Mail, Lock, UserPlus, ArrowLeft, ArrowRight, GraduationCap, ChevronDown } from 'lucide-angular';
-import { TranslateModule } from '@ngx-translate/core';
+import { LucideAngularModule, ArrowLeft, CheckCircle, ShieldCheck, User, Mail, Lock, UserPlus, ArrowRight, GraduationCap, ChevronDown } from 'lucide-angular';
 import { University } from '../../models/auth.models';
 import { StatsService, DepartmentDTO } from '../../services/stats.service';
 
@@ -15,18 +14,19 @@ import { StatsService, DepartmentDTO } from '../../services/stats.service';
     CommonModule,
     ReactiveFormsModule,
     RouterLink,
-    LucideAngularModule,
-    TranslateModule
-  ],
+    RouterModule,
+    LucideAngularModule],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })
 export class RegisterComponent implements OnInit {
   // Icons
+  readonly ArrowLeft = ArrowLeft;
+  readonly CheckCircle = CheckCircle;
+  readonly ShieldCheck = ShieldCheck;
   readonly User = User;
   readonly Mail = Mail;
   readonly Lock = Lock;
-  readonly ArrowLeft = ArrowLeft;
   readonly ArrowRight = ArrowRight;
   readonly UserPlus = UserPlus;
   readonly GraduationCap = GraduationCap;
@@ -38,15 +38,22 @@ export class RegisterComponent implements OnInit {
   universities: University[] = [];
   selectedUniversity: University | null = null;
 
-  // Dynamic departments
-  dynamicDepartments: DepartmentDTO[] = [];
+  // Static departments
+  departments = [
+    'Computer Engineering',
+    'GSIL',
+    'Mechatronics',
+    'Infotronics'
+  ];
 
   // Years
   years = [
-    '1ère Année',
-    '2ème Année',
-    '3ème Année (PFE)'
+    '1st Year',
+    '2nd Year',
+    '3rd Year (PFE)'
   ];
+
+  showSuccessModal = false;
 
   constructor(
     private fb: FormBuilder,
@@ -90,18 +97,6 @@ export class RegisterComponent implements OnInit {
 
     this.registerForm.get('universityId')?.valueChanges.subscribe(id => {
       this.selectedUniversity = this.universities.find(u => u.id === id) || null;
-      if (this.selectedUniversity) {
-        this.loadDepartmentsForUniversity(this.selectedUniversity.id);
-      }
-    });
-  }
-
-  private loadDepartmentsForUniversity(uniId: number) {
-    this.statsService.getDepartments(uniId).subscribe({
-      next: (depts) => {
-        this.dynamicDepartments = depts;
-      },
-      error: (err) => console.error('Failed to load departments', err)
     });
   }
 
@@ -143,9 +138,8 @@ export class RegisterComponent implements OnInit {
 
       this.authService.register(registerRequest).subscribe({
         next: () => {
-          // Show success message or redirect
-          alert('Account created! Awaiting validation by ENICarthage administration...');
-          this.router.navigate(['/login']);
+          this.loading = false;
+          this.showSuccessModal = true;
         },
         error: (err) => {
           console.error('Registration error details:', err.error);
@@ -165,6 +159,11 @@ export class RegisterComponent implements OnInit {
     } else {
       this.registerForm.markAllAsTouched();
     }
+  }
+
+  closeSuccessModal() {
+    this.showSuccessModal = false;
+    this.router.navigate(['/login']);
   }
 }
 

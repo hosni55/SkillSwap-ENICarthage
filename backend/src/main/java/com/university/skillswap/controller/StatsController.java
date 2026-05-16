@@ -24,7 +24,7 @@ public class StatsController {
     @GetMapping("/public")
     public ResponseEntity<PublicStats> getPublicStats() {
         PublicStats stats = new PublicStats();
-        stats.setActiveStudents(userRepository.countByAccountStatus(AccountStatus.ACTIVE));
+        stats.setActiveStudents(userRepository.countByAccountStatusAndRole(AccountStatus.ACTIVE, com.university.skillswap.model.enums.RoleType.STUDENT));
         stats.setTotalSkills(skillRepository.count());
         Double avg = userRepository.getAveragePlatformRating();
         stats.setAverageRating(avg != null ? avg : 4.5);
@@ -54,8 +54,8 @@ public class StatsController {
     public ResponseEntity<AdminStats> getAdminStats() {
         AdminStats stats = new AdminStats();
         // These should ideally be filtered by universityId in a real multi-tenant app
-        stats.setTotalStudents(userRepository.countByAccountStatus(AccountStatus.ACTIVE));
-        stats.setPendingApprovals(userRepository.countByAccountStatus(AccountStatus.PENDING));
+        stats.setTotalStudents(userRepository.countByAccountStatusAndRole(AccountStatus.ACTIVE, com.university.skillswap.model.enums.RoleType.STUDENT));
+        stats.setPendingApprovals(userRepository.countByAccountStatusAndRole(AccountStatus.PENDING, com.university.skillswap.model.enums.RoleType.STUDENT));
         stats.setActiveSessions(12L); // Mock for now until SessionRepository count is added
         return ResponseEntity.ok(stats);
     }

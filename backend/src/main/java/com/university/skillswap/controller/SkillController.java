@@ -1,9 +1,7 @@
 package com.university.skillswap.controller;
 
-import com.university.skillswap.model.Skill;
-import com.university.skillswap.model.UserSkillLearn;
-import com.university.skillswap.model.UserSkillTeach;
-import com.university.skillswap.model.enums.SkillLevel;
+import com.university.skillswap.model.*;
+import com.university.skillswap.model.enums.*;
 import com.university.skillswap.service.SkillService;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -11,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -138,6 +137,7 @@ public class SkillController {
         response.setAverageRating(teach.getAverageRating());
         response.setUserId(teach.getUser().getId());
         response.setUserName(teach.getUser().getFullName());
+        response.setUserProfilePicture(teach.getUser().getProfilePicture());
         response.setUserCount(skillService.getTutorCount(teach.getSkill().getId()));
         return response;
     }
@@ -170,12 +170,13 @@ public class SkillController {
         private String category;
         private SkillLevel proficiencyLevel;
         private String description;
-        private java.math.BigDecimal hourlyRateCredits;
+        private BigDecimal hourlyRateCredits;
         private Boolean isActive;
-        private com.university.skillswap.model.enums.ModerationStatus moderationStatus;
-        private java.math.BigDecimal averageRating;
+        private ModerationStatus moderationStatus;
+        private BigDecimal averageRating;
         private Long userId;
         private String userName;
+        private String userProfilePicture;
         private Long userCount;
     }
 
@@ -192,6 +193,7 @@ public class SkillController {
         TutorResponse response = new TutorResponse();
         response.setUserId(teach.getUser().getId());
         response.setFullName(teach.getUser().getFullName());
+        response.setProfilePicture(teach.getUser().getProfilePicture());
         response.setProficiencyLevel(teach.getProficiencyLevel());
         response.setHourlyRateCredits(teach.getHourlyRateCredits());
         response.setAverageRating(teach.getAverageRating());
@@ -203,9 +205,10 @@ public class SkillController {
     public static class TutorResponse {
         private Long userId;
         private String fullName;
+        private String profilePicture;
         private SkillLevel proficiencyLevel;
-        private java.math.BigDecimal hourlyRateCredits;
-        private java.math.BigDecimal averageRating;
+        private BigDecimal hourlyRateCredits;
+        private BigDecimal averageRating;
         private String description;
     }
 
@@ -216,7 +219,7 @@ public class SkillController {
         private String skillName;
         private String category;
         private SkillLevel proficiencyLevel;
-        private java.math.BigDecimal hourlyRateCredits;
+        private BigDecimal hourlyRateCredits;
         private String description;
     }
 

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule, Trophy, Medal, Target, TrendingUp, Search, ArrowUpRight, Award, Crown, Star } from 'lucide-angular';
-import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
 
 interface RankingUser {
@@ -15,7 +14,7 @@ interface RankingUser {
 @Component({
   selector: 'app-contest',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, RouterModule, TranslateModule],
+  imports: [CommonModule, LucideAngularModule, RouterModule],
   templateUrl: './contest.component.html',
   styleUrl: './contest.component.scss'
 })

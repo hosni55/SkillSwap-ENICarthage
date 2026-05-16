@@ -9,6 +9,7 @@ export interface SessionRequest {
     scheduledTime: string; // ISO string
     durationMinutes: number;
     mode: 'ONLINE' | 'IN_PERSON';
+    maxParticipants?: number;
     note?: string;
 }
 
@@ -26,9 +27,12 @@ export interface SessionDTO {
     status: string;
     mode: string;
     note?: string;
+    description?: string;
     meetingLink?: string;
     creditCost?: number;
     isTeacher?: boolean;
+    teacherProfilePic?: string;
+    learnerProfilePic?: string;
 }
 
 @Injectable({
@@ -56,12 +60,24 @@ export class SessionService {
         return this.http.get<SessionDTO[]>(`${this.apiUrl}/moderation-queue`);
     }
 
+    getExploreSessions(): Observable<SessionDTO[]> {
+        return this.http.get<SessionDTO[]>(`${this.apiUrl}/explore`);
+    }
+
     bookSession(sessionId: number): Observable<void> {
         return this.http.post<void>(`${this.apiUrl}/${sessionId}/book`, {});
     }
 
     completeSession(sessionId: number): Observable<void> {
         return this.http.post<void>(`${this.apiUrl}/${sessionId}/complete`, {});
+    }
+
+    cancelSession(sessionId: number): Observable<void> {
+        return this.updateStatus(sessionId, 'CANCELLED');
+    }
+
+    submitRating(sessionId: number, score: number, comment: string): Observable<any> {
+        return this.http.post(`${environment.apiUrl}/ratings`, { sessionId, score, comment });
     }
 
     approveSession(id: number): Observable<SessionDTO> {

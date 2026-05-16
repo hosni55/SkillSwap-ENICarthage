@@ -1,10 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth/auth.service';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Mail, Lock, LogIn, ArrowLeft } from 'lucide-angular';
-import { TranslateModule } from '@ngx-translate/core';
+import { LucideAngularModule, Mail, Lock, ArrowLeft, AlertCircle } from 'lucide-angular';
 
 @Component({
   selector: 'app-login',
@@ -13,17 +12,15 @@ import { TranslateModule } from '@ngx-translate/core';
     CommonModule,
     ReactiveFormsModule,
     RouterLink,
-    LucideAngularModule,
-    TranslateModule
-  ],
+    LucideAngularModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
   readonly Mail = Mail;
   readonly Lock = Lock;
-  readonly LogIn = LogIn;
   readonly ArrowLeft = ArrowLeft;
+  readonly AlertCircle = AlertCircle;
   loginForm: FormGroup;
   error: string = '';
 

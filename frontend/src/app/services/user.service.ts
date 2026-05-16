@@ -19,6 +19,7 @@ export interface UserDTO {
     year?: string;
     bio?: string;
     profilePicture?: string;
+    skillsCount?: number;
 }
 
 @Injectable({

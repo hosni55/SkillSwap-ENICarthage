@@ -71,6 +71,7 @@ public class AuthenticationService {
                                 .year(request.getYear())
                                 .university(university)
                                 .accountStatus(AccountStatus.PENDING)
+                                .credits(java.math.BigDecimal.valueOf(20.0))
                                 .userRoles(new HashSet<>())
                                 .build();
 
@@ -150,6 +151,7 @@ public class AuthenticationService {
                                 .userId(user.getId())
                                 .universityId(user.getUniversity() != null ? user.getUniversity().getId() : null)
                                 .universityName(user.getUniversity() != null ? user.getUniversity().getName() : null)
+                                .universityShortName(user.getUniversity() != null ? user.getUniversity().getShortName() : null)
                                 .email(user.getEmail())
                                 .role(role.getName().name())
                                 .fullName(user.getFullName())

@@ -287,7 +287,7 @@ public class DataSeeder implements CommandLineRunner {
                         .university(university).build(),
                 Department.builder().name("GSIL").icon("🏭").studentCountDescription("60 students/year")
                         .university(university).build(),
-                Department.builder().name("Infotronique").icon("⚡").studentCountDescription("60-70 students/year")
+                Department.builder().name("Infotronique").icon("📡").studentCountDescription("60-70 students/year")
                         .university(university).build());
         departmentRepository.saveAll(depts);
     }

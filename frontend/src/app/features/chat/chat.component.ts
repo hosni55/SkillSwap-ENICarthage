@@ -7,7 +7,7 @@ import { Subscription } from 'rxjs';
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-chat',
@@ -22,12 +22,14 @@ export class ChatComponent implements OnInit, OnDestroy {
   selectedUser: UserDTO | null = null;
   messages: Message[] = [];
   newMessage: string = '';
+  hasStartedTyping: boolean = false;
   private messageSubscription: Subscription | null = null;
 
   constructor(
     private chatService: ChatService,
     private authService: AuthService,
-    private userService: UserService
+    private userService: UserService,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
@@ -43,6 +45,33 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.scrollToBottom();
       }
     });
+
+    // Auto-select user from query params AND pre-fill message if provided
+    this.route.queryParams.subscribe(params => {
+      const targetUserId = params['userId'];
+      const prefillMessage = params['message'];
+
+      if (targetUserId) {
+        const id = Number(targetUserId);
+        this.userService.getUsers().subscribe(users => {
+          this.users = users.filter(u => u.id !== this.currentUser.userId);
+          const targetUser = this.users.find(u => u.id === id);
+          if (targetUser) {
+            this.selectUser(targetUser);
+          } else {
+            // Fallback: fetch profile directly if not in filtered list
+            this.userService.getProfile(id).subscribe(user => {
+              this.selectUser(user);
+            });
+          }
+        });
+      }
+
+      // Pre-fill message if provided (e.g. from "Contact Tutor" on marketplace)
+      if (prefillMessage) {
+        this.newMessage = decodeURIComponent(prefillMessage);
+      }
+    });
   }
 
   loadUsers(): void {
@@ -53,7 +82,7 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   selectUser(user: UserDTO): void {
     this.selectedUser = user;
-    this.chatService.getChatHistory(this.currentUser.userId, user.id).subscribe(history => {
+    this.chatService.getChatHistoryBetweenUsers(this.currentUser.userId, user.id).subscribe(history => {
       this.messages = history;
       this.scrollToBottom();
     });
@@ -71,8 +100,14 @@ export class ChatComponent implements OnInit, OnDestroy {
       this.chatService.sendMessage(message);
       this.messages.push(message);
       this.newMessage = '';
+      this.hasStartedTyping = false;
       this.scrollToBottom();
     }
+  }
+
+  clearPrefill(): void {
+    this.newMessage = '';
+    this.hasStartedTyping = false;
   }
 
   private scrollToBottom(): void {

@@ -23,6 +23,10 @@ public class Message {
     @ManyToOne
     @JoinColumn(name = "receiver_id", nullable = false)
     private User receiver;
+    
+    @ManyToOne
+    @JoinColumn(name = "session_id", nullable = true) // Null for direct messages, set for session-specific chats
+    private Session session;
 
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;

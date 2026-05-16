@@ -8,6 +8,22 @@
     --enicar-light: #00A8E8;
     --admin-slate: #1e293b;
     --admin-slate-light: #334155;
+    
+    /* Day Mode Colors */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #e2e8f0;
+}
+
+.dark {
+    /* Night Mode Colors */
+    --bg-primary: #020617;
+    --bg-secondary: #0f172a;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #1e293b;
 }
 
 .login-card {
@@ -31,7 +47,7 @@ body {
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300;
 }
 
 .gradient-enicar {
@@ -96,6 +112,15 @@ body {
 
 .animate-spin-slow {
     animation: spin 3s linear infinite;
+}
+
+/* Typography Refinement */
+h1, h2, h3, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl {
+    word-spacing: 0.15em; /* Increased space between words for premium readability */
+}
+
+.tracking-loose-words {
+    word-spacing: 0.2em; /* Extra space for specific hero sections */
 }
 
 /* Scrollbar Customization */

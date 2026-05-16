@@ -1,119 +1,107 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LucideAngularModule, Users, Clock, Calendar, CheckCircle, Video, MapPin, X } from 'lucide-angular';
+import { LucideAngularModule, Clock, Calendar, Check } from 'lucide-angular';
+import { SessionService, SessionRequest } from '../../services/session.service';
+import { ToastService } from '../../services/toast/toast.service';
 
 @Component({
     selector: 'app-booking-modal',
     standalone: true,
     imports: [CommonModule, FormsModule, LucideAngularModule],
     template: `
-    <div *ngIf="isOpen" class="fixed inset-0 bg-black/60 z-[80] flex items-center justify-center p-4 modal-backdrop" (click)="closeConfig($event)">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-fade-in relative">
-            <div class="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between z-10">
-                <div>
-                    <h3 class="text-2xl font-bold text-gray-900">📚 Book a Session</h3>
-                    <p class="text-sm text-gray-600 mt-1">Reserve your learning session</p>
-                </div>
-                <button (click)="close()" class="text-gray-400 hover:text-gray-600 text-2xl">✕</button>
-            </div>
-            
-            <div class="p-6 space-y-6">
-                <!-- Dynamic Teacher Card -->
-                <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border-2 border-blue-100">
-                    <div class="w-20 h-20 gradient-enicar rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-lg border-4 border-white">
-                        <img *ngIf="skill?.profilePicture" [src]="skill.profilePicture" class="w-full h-full rounded-full object-cover">
-                        <span *ngIf="!skill?.profilePicture">{{ getInitials(skill?.userName || 'S T') }}</span>
-                    </div>
+    <!-- Booking Modal (Premium Design) -->
+    <div *ngIf="isOpen" class="fixed inset-0 z-[150] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-md transition-opacity" (click)="closeConfig($event)"></div>
+        
+        <div class="relative bg-white rounded-[2.5rem] w-full max-w-xl p-10 shadow-2xl overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
+            <!-- Decorative Accent -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-enicar-blue/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-8">
                     <div>
-                        <h4 class="font-bold text-gray-900 text-lg">{{ skill?.userName || 'Loading...' }}</h4>
-                        <p class="text-sm text-enicar-blue font-black uppercase tracking-tight">{{ skill?.name }}</p>
-                        <div class="flex items-center mt-1">
-                            <span class="text-yellow-500 text-sm">⭐⭐⭐⭐⭐</span>
-                            <span class="text-gray-500 text-xs ml-2 font-semibold font-black">(APPROVED TUTOR)</span>
+                        <h3 class="text-3xl font-black text-slate-900 tracking-tight">Book Session</h3>
+                        <p class="text-slate-500 font-medium text-sm mt-1">Mentor: {{ skill?.userName || 'Loading...' }}</p>
+                    </div>
+                    <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-2xl animate-pulse">🗓️</div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Skill Info -->
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Focusing on</div>
+                            <div class="text-lg font-black text-slate-900">{{ skill?.name }}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-black text-enicar-blue">{{ skill?.hourlyRateCredits || 1 }} CR</div>
+                            <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">per hour</div>
                         </div>
                     </div>
-                </div>
 
-                <div>
-                    <label class="block text-sm font-bold text-gray-900 mb-3">📅 Select Date</label>
-                    <input type="date" class="w-full px-4 py-3 border-2 border-gray-100 bg-gray-50 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-enicar-blue outline-none font-semibold transition-all">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-bold text-gray-900 mb-3">🕐 Select Time</label>
-                    <div class="grid grid-cols-3 gap-3">
-                        <button *ngFor="let time of times" (click)="selectTime(time)" 
-                            [class.border-enicar-blue]="selectedTime === time" 
-                            [class.bg-enicar-blue]="selectedTime === time"
-                            [class.text-white]="selectedTime === time"
-                            class="time-slot px-4 py-3 border-2 border-gray-100 bg-gray-50 rounded-xl hover:border-enicar-blue transition-all font-black text-gray-700 text-sm">
-                            {{ time }}
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-bold text-gray-900 mb-3">⏱️ Duration</label>
-                    <div class="w-full px-4 py-3 bg-blue-50 border-2 border-blue-100 rounded-xl font-black text-enicar-blue flex items-center justify-between">
-                        <span>1 hour session</span>
-                        <span class="bg-white px-3 py-1 rounded-full text-xs shadow-sm shadow-blue-200">Fixed Cost: 1 Credit</span>
-                    </div>
-                    <p class="text-[10px] text-gray-400 mt-2 font-bold uppercase tracking-widest italic">* Sessions are currently limited to 1hr for optimal exchange</p>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-bold text-gray-900 mb-3">📍 Mode</label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <button (click)="selectMode('online')" 
-                            [class.border-enicar-blue]="selectedMode === 'online'" 
-                            [class.bg-blue-50]="selectedMode === 'online'"
-                            class="mode-btn p-5 border-2 border-gray-100 bg-gray-50 rounded-xl hover:border-enicar-blue hover:bg-white transition-all text-center group">
-                            <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">💻</div>
-                            <div class="font-black text-gray-900">Online</div>
-                            <div class="text-[10px] text-gray-500 mt-1 font-bold uppercase tracking-tighter">Google Meet</div>
-                        </button>
-                        <button (click)="selectMode('in-person')" 
-                            [class.border-enicar-blue]="selectedMode === 'in-person'" 
-                            [class.bg-blue-50]="selectedMode === 'in-person'"
-                            class="mode-btn p-5 border-2 border-gray-100 bg-gray-50 rounded-xl hover:border-enicar-blue hover:bg-white transition-all text-center group">
-                            <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🏫</div>
-                            <div class="font-black text-gray-900">In Person</div>
-                            <div class="text-[10px] text-gray-500 mt-1 font-bold uppercase tracking-tighter">Campus ENICarthage</div>
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-bold text-gray-900 mb-3">📝 Additional Notes</label>
-                    <textarea rows="3" placeholder="What would you like to focus on during this session?" 
-                        class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-100 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-enicar-blue outline-none transition-all"></textarea>
-                </div>
-
-                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-100 space-y-4">
-                    <h4 class="font-black text-gray-900 text-lg flex items-center">
-                        <span class="mr-2">📋</span> Booking Summary
-                    </h4>
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center bg-white/50 p-3 rounded-xl border border-white">
-                            <span class="text-gray-600 font-bold text-sm">Duration</span>
-                            <span class="font-black text-gray-900">1 Hour</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Date/Time Picker -->
+                        <div class="space-y-1.5">
+                            <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest px-1">Planned Date & Time</label>
+                            <div class="relative group">
+                                <lucide-icon [img]="Calendar" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-hover:text-enicar-blue transition-colors"></lucide-icon>
+                                <input type="datetime-local" [(ngModel)]="scheduledTime"
+                                    class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-enicar-blue/10 focus:border-enicar-blue outline-none transition-all font-bold text-slate-700">
+                            </div>
                         </div>
-                        <div class="flex justify-between items-center bg-white/50 p-3 rounded-xl border border-white">
-                            <span class="text-gray-600 font-bold text-sm">Total Cost</span>
-                            <span class="font-black text-enicar-blue">1 Credit</span>
+
+                        <!-- Duration Selector -->
+                        <div class="space-y-1.5">
+                            <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest px-1">Duration</label>
+                            <div class="relative group">
+                                <lucide-icon [img]="Clock" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition-colors"></lucide-icon>
+                                <select [(ngModel)]="durationMinutes"
+                                    class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none transition-all font-bold text-slate-700 bg-none appearance-none">
+                                    <option [value]="30">30 Minutes</option>
+                                    <option [value]="60">1 Hour</option>
+                                    <option [value]="90">1.5 Hours</option>
+                                    <option [value]="120">2 Hours</option>
+                                    <option [value]="180">3 Hours</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="flex space-x-3 pt-2">
-                    <button (click)="close()" class="flex-1 px-6 py-4 border-2 border-gray-200 rounded-xl font-black text-gray-500 hover:bg-gray-50 transition-all uppercase tracking-widest text-xs">Cancel</button>
-                    <button (click)="confirm()" class="flex-[2] px-6 py-4 gradient-enicar text-white font-black rounded-xl hover:shadow-2xl hover-scale transition-all uppercase tracking-widest text-xs shadow-lg shadow-blue-200">Confirm Booking →</button>
+                    <!-- Note -->
+                    <div class="space-y-1.5">
+                         <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest px-1">Special Instruction / Note</label>
+                         <textarea [(ngModel)]="note" rows="3"
+                            placeholder="Tell {{ skill?.userName || 'Mentor' }} what you'd like to focus on..."
+                            class="w-full px-6 py-4 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-enicar-blue/10 focus:border-enicar-blue outline-none transition-all font-medium text-slate-700 resize-none"></textarea>
+                    </div>
+
+                    <!-- Summary & Cost -->
+                    <div class="pt-6 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Total cost estimate</div>
+                            <div class="text-2xl font-black text-emerald-600 flex items-center gap-2">
+                                💰 {{ getCalculatedCost() }} <span class="text-xs text-slate-400 font-bold uppercase">credits</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button (click)="close()" 
+                                class="px-6 py-4 text-slate-400 font-black text-xs uppercase tracking-widest hover:text-slate-900 transition-colors">
+                                Cancel
+                            </button>
+                            <button (click)="confirm()" [disabled]="isSubmitting"
+                                class="px-8 py-4 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-enicar-blue transition-all shadow-xl shadow-slate-900/10 flex items-center gap-2 disabled:opacity-50 disabled:translate-y-0 active:translate-y-0.5">
+                                <lucide-icon *ngIf="!isSubmitting" [img]="Check" class="w-4 h-4"></lucide-icon>
+                                <span *ngIf="isSubmitting" class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                                Confirm Request
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-  `
+    `
 })
 export class BookingModalComponent {
     @Input() isOpen = false;
@@ -121,21 +109,35 @@ export class BookingModalComponent {
     @Output() closeEvent = new EventEmitter<void>();
     @Output() confirmEvent = new EventEmitter<void>();
 
-    times = ['9:00 AM', '11:00 AM', '2:00 PM', '4:00 PM', '6:00 PM', '8:00 PM'];
-    selectedTime = '';
-    selectedMode = '';
+    scheduledTime: string = this.getTomorrowDefault();
+    durationMinutes: number = 60;
+    note: string = '';
+    isSubmitting = false;
 
-    getInitials(name: string): string {
-        if (!name) return '??';
-        return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+    Clock = Clock;
+    Calendar = Calendar;
+    Check = Check;
+
+    constructor(
+        private sessionService: SessionService,
+        private toastService: ToastService
+    ) {}
+
+    getTomorrowDefault(): string {
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        d.setHours(9, 0, 0, 0);
+        return d.toISOString().slice(0, 16);
+    }
+
+    getCalculatedCost(): number {
+        const rate = this.skill?.hourlyRateCredits || 1;
+        return (this.durationMinutes / 60) * rate;
     }
 
     close() {
+        if (this.isSubmitting) return;
         this.closeEvent.emit();
-    }
-
-    confirm() {
-        this.confirmEvent.emit();
     }
 
     closeConfig(event: MouseEvent) {
@@ -144,11 +146,48 @@ export class BookingModalComponent {
         }
     }
 
-    selectTime(time: string) {
-        this.selectedTime = time;
-    }
+    confirm() {
+        if (!this.skill) return;
 
-    selectMode(mode: string) {
-        this.selectedMode = mode;
+        let finalTime = this.scheduledTime;
+        if (finalTime.length === 16) {
+           finalTime += ':00';
+        }
+
+        const request: SessionRequest = {
+            teacherId: this.skill.userId || this.skill.id,
+            skillId: this.skill.skillId || this.skill.id,
+            scheduledTime: finalTime,
+            durationMinutes: Number(this.durationMinutes),
+            mode: 'ONLINE',
+            note: this.note
+        };
+
+        this.isSubmitting = true;
+        this.sessionService.createSession(request).subscribe({
+            next: () => {
+                this.isSubmitting = false;
+                this.toastService.showToast('success', 'Request Sent!', 'Your session request has been sent for approval.');
+                this.confirmEvent.emit();
+                this.close();
+                this.note = '';
+                this.durationMinutes = 60;
+            },
+            error: (err) => {
+                this.isSubmitting = false;
+                console.error('Booking failed', err);
+                let errorMessage = 'An unknown error occurred';
+                if (typeof err.error === 'string') {
+                    errorMessage = err.error;
+                } else if (err.error?.message) {
+                    errorMessage = err.error.message;
+                } else if (err.message) {
+                    errorMessage = err.message;
+                } else if (err.statusText && err.status !== 0) {
+                    errorMessage = `Server error: ${err.status} ${err.statusText}`;
+                }
+                this.toastService.showToast('error', 'Booking Failed', errorMessage);
+            }
+        });
     }
 }

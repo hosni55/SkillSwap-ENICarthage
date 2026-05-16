@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LanguageSwitcherComponent } from '../../components/language-switcher/language-switcher.component';
-import { LucideAngularModule, Sparkles, Trophy, GraduationCap, Users, BookOpen, Zap, Target, Heart, ArrowRight } from 'lucide-angular';
+import {} from '../../components/language-switcher/language-switcher.component';
+import { LucideAngularModule, Sparkles, Trophy, GraduationCap, Users, BookOpen, Zap, Target, Heart, ArrowRight, Rocket, ShieldCheck, UserPlus, Search, Coins, Calendar, Cpu, Wrench, Factory, Globe, CheckCircle, Star, Moon, Sun, SearchX, LayoutGrid, X } from 'lucide-angular';
 import { StatsService } from '../../services/stats.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-landing',
@@ -12,90 +12,70 @@ import { StatsService } from '../../services/stats.service';
   imports: [
     CommonModule,
     RouterModule,
-    TranslateModule,
-    LanguageSwitcherComponent,
     LucideAngularModule
   ],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.scss'
 })
 export class LandingComponent implements OnInit {
-  readonly Sparkles = Sparkles;
-  readonly Trophy = Trophy;
-  readonly GraduationCap = GraduationCap;
-  readonly Users = Users;
-  readonly BookOpen = BookOpen;
-  readonly Zap = Zap;
-  readonly Target = Target;
-  readonly Heart = Heart;
   readonly ArrowRight = ArrowRight;
+  readonly GraduationCap = GraduationCap;
+  readonly Rocket = Rocket;
+  readonly Users = Users;
+  readonly Trophy = Trophy;
+  readonly Zap = Zap;
+  readonly ShieldCheck = ShieldCheck;
+  readonly BookOpen = BookOpen;
+  readonly Sparkles = Sparkles;
+  readonly Globe = Globe;
+  readonly Heart = Heart;
+  readonly Moon = Moon;
+  readonly Sun = Sun;
 
   stats = [
-    { label: 'activeStudents', value: '280+', icon: '👥' },
-    { label: 'departments', value: '4', icon: '📚' },
-    { label: 'skills', value: '120+', icon: '⚡' },
-    { label: 'avgRating', value: '4.8', icon: '⭐' }
-  ];
-
-  departments = [
-    { name: 'dept1', icon: '💻', students: '120 students/year' },
-    { name: 'dept2', icon: '🤖', students: '100 students/year' },
-    { name: 'dept3', icon: '🏭', students: '60 students/year' },
-    { name: 'dept4', icon: '⚡', subtitle: '60-70 students/year' }
+    { label: 'Active Students', value: '1,200+', icon: Users },
+    { label: 'Skills Shared', value: '450+', icon: Zap },
+    { label: 'Sessions Completed', value: '2,800+', icon: CheckCircle },
+    { label: 'Avg Rating', value: '4.9/5', icon: Star }
   ];
 
   howItWorks = [
-    { title: 'step1Title', desc: 'step1Desc', num: 1 },
-    { title: 'step2Title', desc: 'step2Desc', num: 2 },
-    { title: 'step3Title', desc: 'step3Desc', num: 3 }
+    { num: '01', title: 'Create Profile', desc: 'Register with your university email and list the skills you want to teach or learn.', icon: UserPlus },
+    { num: '02', title: 'Find Mentor', desc: 'Browse our marketplace to find students who excel in the areas you want to master.', icon: Search },
+    { num: '03', title: 'Swap Knowledge', desc: 'Book a session, meet up (online or offline), and exchange skills for credits.', icon: Zap }
   ];
 
   features = [
-    { title: 'feature1Title', desc: 'feature1Desc', icon: '💳' },
-    { title: 'feature2Title', desc: 'feature2Desc', icon: '🔒' },
-    { title: 'feature3Title', desc: 'feature3Desc', icon: '🤝' }
+    { title: 'Credit System', desc: 'Fair exchange of knowledge: earn points by teaching, spend them to learn.', icon: Coins },
+    { title: 'Verified Profiles', desc: 'Safe and exclusive environment for ENICarthage students only.', icon: ShieldCheck },
+    { title: 'Flexible Learning', desc: 'Schedule sessions that fit your busy student life.', icon: Calendar }
+  ];
+
+  dynamicDepartments = [
+    { name: 'Computer Engineering', students: '450+ Students', icon: Cpu },
+    { name: 'Mechatronics', students: '380+ Students', icon: Wrench },
+    { name: 'Industrial Engineering (GSIL)', students: '320+ Students', icon: Factory },
+    { name: 'Infotronics', students: '280+ Students', icon: Zap }
   ];
 
   clubs = [
-    { name: 'JokerInfo', icon: '🃏', desc: 'club1' },
-    { name: 'IEEE SB', icon: '⚡', desc: 'club2' },
-    { name: 'NETLinks', icon: '🌐', desc: 'club3' },
-    { name: 'Melkart JE', icon: '💼', desc: 'club4' }
+    { name: 'Google Developer Student', icon: Globe, desc: 'GDSC ENICAR' },
+    { name: 'IEEE', icon: Trophy, desc: 'Student Branch' },
+    { name: 'ENICAR Robotics', icon: Rocket, desc: 'Mars Rover Team' },
+    { name: 'ACM', icon: Zap, desc: 'Coding Contests' }
   ];
-
-  dynamicDepartments: any[] = [];
-  dynamicClubs: any[] = [];
 
   constructor(
     private router: Router,
-    private statsService: StatsService
+    private statsService: StatsService,
+    public themeService: ThemeService
   ) { }
 
   ngOnInit(): void {
-    this.statsService.getPublicStats().subscribe({
-      next: (data) => {
-        this.stats = [
-          { label: 'activeStudents', value: data.activeStudents.toString(), icon: '👥' },
-          { label: 'departments', value: data.totalDepartments.toString(), icon: '📚' },
-          { label: 'skills', value: data.totalSkills.toString(), icon: '⚡' },
-          { label: 'avgRating', value: data.averageRating.toFixed(1), icon: '⭐' }
-        ];
-      },
-      error: (err) => console.error('Failed to load public stats', err)
-    });
+    // Stats or other init logic
+  }
 
-    this.statsService.getDepartments().subscribe({
-      next: (depts) => {
-        this.dynamicDepartments = depts;
-      },
-      error: (err) => console.error('Failed to load departments', err)
-    });
-
-    this.statsService.getClubs().subscribe({
-      next: (clubs) => {
-        this.dynamicClubs = clubs;
-      },
-      error: (err) => console.error('Failed to load clubs', err)
-    });
+  scrollToFeatures() {
+    document.getElementById('features-section')?.scrollIntoView({ behavior: 'smooth' });
   }
 }

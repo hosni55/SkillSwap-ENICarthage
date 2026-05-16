@@ -21,6 +21,7 @@ public class AuthenticationResponse {
     private java.math.BigDecimal averageRating;
     private Integer totalSessions;
     private String universityName;
+    private String universityShortName;
     private String department;
     private String year;
     private String profilePicture;

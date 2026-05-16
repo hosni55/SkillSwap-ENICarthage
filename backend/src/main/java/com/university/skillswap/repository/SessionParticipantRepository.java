@@ -16,7 +16,7 @@ public interface SessionParticipantRepository extends JpaRepository<SessionParti
 
     List<SessionParticipant> findByUser(User user);
 
-    Optional<SessionParticipant> findBySessionAndUser(Session session, User user);
+    Optional<SessionParticipant> findBySessionAndUser(Session session, User user); List<SessionParticipant> findBySessionAndRole(Session session, com.university.skillswap.model.enums.RoleType role);
 
     List<SessionParticipant> findBySessionAndStatus(Session session, ParticipantStatus status);
 }

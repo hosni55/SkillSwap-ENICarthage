@@ -1,192 +1,208 @@
-<div class="min-h-screen bg-gray-50/50 font-sans text-slate-900 selection:bg-blue-100">
+<div class="min-h-screen bg-[var(--bg-primary)] font-sans text-[var(--text-primary)] selection:bg-blue-100 transition-colors duration-300">
     <!-- Navigation -->
-    <nav
-        class="bg-white/95 backdrop-blur-xl border-b border-slate-200 fixed top-0 left-0 right-0 z-[100] h-20 shadow-sm flex items-center">
+    <nav class="bg-[var(--bg-secondary)]/95 backdrop-blur-xl border-b border-[var(--border-color)] fixed top-0 left-0 right-0 z-[100] h-20 shadow-sm flex items-center transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-6 w-full">
             <div class="flex justify-between items-center">
                 <div class="flex items-center space-x-4">
-                    <div class="bg-white p-1 rounded-xl shadow-sm border border-slate-100">
+                    <div class="bg-[var(--bg-secondary)] p-1 rounded-xl shadow-sm border border-[var(--border-color)]">
                         <img src="assets/logo-enicar.png" class="w-10 h-10 object-contain" alt="ENIC">
                     </div>
                     <div>
-                        <h1 class="text-2xl font-black text-enicar-blue tracking-tighter leading-none mb-1">SkillSwap
-                        </h1>
-                        <p class="text-[9px] text-slate-400 font-extrabold uppercase tracking-[0.2em] leading-none">
+                        <h1 class="text-2xl font-black text-enicar-blue dark:text-blue-400 tracking-tighter leading-none mb-1 tracking-loose-words">SkillSwap</h1>
+                        <p class="text-[9px] text-[var(--text-secondary)] font-extrabold uppercase tracking-[0.2em] leading-none">
                             ENICarthage Platform</p>
                     </div>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <button routerLink="/register"
-                        class="px-6 py-2.5 text-slate-600 font-black hover:text-enicar-blue transition-colors">
-                        {{ 'signup' | translate }}
+                    <!-- Theme Toggle -->
+                    <button (click)="themeService.toggleTheme()"
+                        class="p-2.5 rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-enicar-blue dark:hover:text-blue-400 bg-[var(--bg-primary)] hover:bg-[var(--bg-secondary)] transition-all shadow-sm">
+                        <lucide-icon *ngIf="!themeService.isDarkMode()" [img]="Moon" class="w-5 h-5"></lucide-icon>
+                        <lucide-icon *ngIf="themeService.isDarkMode()" [img]="Sun" class="w-5 h-5"></lucide-icon>
                     </button>
-                    <button routerLink="/login"
-                        class="px-6 py-2.5 bg-enicar-blue text-white font-bold rounded-xl hover:shadow-[0_10px_30px_rgba(0,82,165,0.3)] hover:scale-105 transition-all">
-                        {{ 'login' | translate }}
-                    </button>
-                    <app-language-switcher></app-language-switcher>
+                    <button routerLink="/register" class="px-6 py-2.5 text-[var(--text-secondary)] font-black hover:text-enicar-blue dark:hover:text-blue-400 transition-colors">Sign Up</button>
+                    <button routerLink="/login" class="px-6 py-2.5 bg-enicar-blue dark:bg-blue-600 text-white font-bold rounded-xl hover:shadow-[0_10px_30px_rgba(0,82,165,0.3)] hover:scale-105 transition-all">Login</button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <div class="h-20"></div> <!-- Explicit Spacer for Fixed Navbar -->
+    <div class="h-20"></div>
 
     <!-- Hero Section -->
     <div class="max-w-7xl mx-auto px-6 pt-24 pb-20">
         <div class="text-center mb-16 animate-fade-in">
-            <div
-                class="inline-flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full mb-6 border border-blue-100 shadow-sm">
-                <span class="text-2xl">🏛️</span>
-                <span class="text-enicar-blue font-black text-sm uppercase tracking-widest">{{ 'schoolName' | translate
-                    }}</span>
+            <div class="inline-flex items-center space-x-2 bg-blue-50 dark:bg-blue-900/30 px-5 py-2.5 rounded-full mb-8 border border-blue-100 dark:border-blue-800 shadow-sm">
+                <lucide-icon [img]="GraduationCap" class="w-5 h-5 text-enicar-blue dark:text-blue-400"></lucide-icon>
+                <span class="text-enicar-blue dark:text-blue-400 font-black text-[10px] uppercase tracking-widest tracking-loose-words">National School of Engineers of Carthage</span>
             </div>
-            <h1 class="text-6xl md:text-7xl font-black text-slate-900 mb-6 leading-tight tracking-tighter">
-                <span>{{ 'heroTitle1' | translate }}</span><br>
-                <span>{{ 'heroTitle2' | translate }}</span><br>
-                <span class="text-enicar-blue">{{ 'heroTitle3' | translate }}</span>
+            
+            <h1 class="text-5xl md:text-7xl font-black text-[var(--text-primary)] mb-8 leading-tight tracking-tighter tracking-loose-words">
+                <span>Master New Skills.</span><br>
+                <span>Share Your Expertise.</span><br>
+                <span class="text-enicar-blue dark:text-blue-400">Grow Together.</span>
             </h1>
-            <p class="text-xl text-slate-500 max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
-                {{ 'heroSubtitle' | translate }}
+
+            <p class="text-xl text-[var(--text-secondary)] max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
+                Join the exclusive ENICarthage community where students trade knowledge, earn credits, and build their professional network.
             </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <button routerLink="/register"
-                    class="px-10 py-5 gradient-enicar text-white font-black text-lg rounded-2xl hover:shadow-[0_20px_40px_rgba(0,82,165,0.25)] hover:-translate-y-1 transition-all flex items-center space-x-3">
-                    <span>{{ 'getStarted' | translate }}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                    </svg>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-16">
+                <button routerLink="/register" class="px-10 py-5 gradient-enicar text-white font-black text-lg rounded-2xl hover:shadow-[0_20px_40px_rgba(0,82,165,0.25)] hover:-translate-y-1 transition-all flex items-center space-x-3">
+                    <span>Get Started</span>
+                    <lucide-icon [img]="ArrowRight" class="w-5 h-5"></lucide-icon>
                 </button>
-                <button
-                    class="px-10 py-5 bg-white text-slate-600 font-black text-lg rounded-2xl border-2 border-slate-100 hover:border-enicar-blue hover:text-enicar-blue transition-all shadow-sm">
-                    {{ 'learnMore' | translate }}
+                <button (click)="scrollToFeatures()" class="px-10 py-5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] font-black text-lg rounded-2xl border-2 border-[var(--border-color)] hover:border-enicar-blue dark:hover:border-blue-400 hover:text-enicar-blue transition-all shadow-sm">
+                    Learn More
                 </button>
             </div>
-        </div>
 
-        <!-- Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
-            <div *ngFor="let stat of stats"
-                class="bg-white rounded-[2rem] p-8 border border-slate-100 text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 shadow-sm group">
-                <div class="text-4xl mb-4 group-hover:scale-125 transition-transform duration-300">{{stat.icon}}</div>
-                <div class="text-4xl font-black text-enicar-blue mb-1 tracking-tighter">{{stat.value}}</div>
-                <div class="text-slate-400 font-black text-xs uppercase tracking-widest">{{ stat.label | translate }}
+            <div class="inline-flex items-center space-x-3 bg-gradient-to-r from-amber-50 to-orange-50 px-8 py-4 rounded-3xl border border-amber-200/50 shadow-sm hover:scale-105 transition-transform cursor-default">
+                <lucide-icon [img]="Trophy" class="w-6 h-6 text-amber-500 animate-bounce"></lucide-icon>
+                <div class="text-amber-900 text-sm md:text-base font-black tracking-wide tracking-loose-words">
+                    Top point earners win an exclusive prize at the end of the year!
                 </div>
             </div>
         </div>
 
-        <!-- Departments -->
-        <div class="mb-24">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">{{ 'ourDepartments' | translate }}
-                </h2>
-                <div class="w-20 h-1.5 gradient-enicar mx-auto rounded-full"></div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div *ngFor="let dept of dynamicDepartments"
-                    class="bg-white rounded-3xl p-8 border border-slate-100 hover:border-enicar-blue/30 hover:shadow-2xl transition-all group cursor-default">
-                    <div class="text-5xl mb-6 text-center transform group-hover:scale-110 transition-transform">
-                        {{dept.icon}}</div>
-                    <h3 class="text-xl font-black text-slate-800 text-center mb-3 tracking-tight">{{ dept.name }}</h3>
-                    <p class="text-[13px] text-slate-500 text-center font-medium leading-relaxed">
-                        {{ dept.studentCountDescription }}
-                    </p>
+        <!-- Stats Grid (Premium View) -->
+        <div id="features-section" class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-32 scroll-mt-32">
+            <div *ngFor="let stat of stats" class="bg-[var(--bg-secondary)] rounded-[2.5rem] p-10 border border-[var(--border-color)] text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 shadow-sm group">
+                <div class="w-16 h-16 mx-auto bg-[var(--bg-primary)] rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/40 transition-colors">
+                    <lucide-icon [img]="stat.icon" class="w-8 h-8 text-[var(--text-secondary)] group-hover:text-enicar-blue transition-colors"></lucide-icon>
                 </div>
+                <div class="text-4xl font-black text-enicar-blue dark:text-blue-400 mb-1 tracking-tighter">{{stat.value}}</div>
+                <div class="text-[var(--text-secondary)] font-black text-[10px] uppercase tracking-[0.2em]">{{ stat.label }}</div>
             </div>
         </div>
 
         <!-- How it works -->
-        <div class="mb-24">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">{{ 'howItWorks' | translate }}</h2>
+        <div class="mb-32">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-[var(--text-primary)] mb-4 tracking-tighter tracking-loose-words uppercase">How it works</h2>
                 <div class="w-20 h-1.5 gradient-enicar mx-auto rounded-full"></div>
             </div>
-            <div class="grid md:grid-cols-3 gap-10">
-                <div *ngFor="let step of howItWorks"
-                    class="bg-white rounded-[2.5rem] p-10 hover:shadow-2xl transition-all border border-slate-50 relative group">
-                    <div
-                        class="w-16 h-16 gradient-enicar rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl text-white font-black shadow-lg shadow-blue-200 group-hover:rotate-12 transition-transform">
-                        {{step.num}}</div>
-                    <h3 class="text-2xl font-black text-slate-900 mb-4 text-center tracking-tight">{{ step.title |
-                        translate }}</h3>
-                    <p class="text-slate-500 text-center leading-relaxed font-medium">{{ step.desc | translate }}</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Features -->
-        <div class="grid md:grid-cols-3 gap-8 mb-24">
-            <div *ngFor="let feature of features"
-                class="bg-white rounded-[2.5rem] p-10 hover:shadow-2xl transition-all border border-slate-50 group">
-                <div class="text-5xl mb-6 group-hover:scale-110 transition-transform">{{feature.icon}}</div>
-                <h3 class="text-2xl font-black text-slate-900 mb-4 tracking-tight">{{ feature.title | translate }}</h3>
-                <p class="text-slate-500 font-medium leading-relaxed">{{ feature.desc | translate }}</p>
-            </div>
-        </div>
-
-        <!-- Clubs Integration -->
-        <div class="bg-white rounded-[3rem] p-12 mb-24 border border-slate-100 shadow-sm relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full -mr-32 -mt-32 opacity-50"></div>
-            <div class="relative z-10 text-center mb-10">
-                <h2 class="text-3xl font-black text-slate-900 mb-4 tracking-tight">{{ 'clubsTitle' | translate }}</h2>
-                <p class="text-slate-500 font-medium max-w-2xl mx-auto">Vibrant campus groups using SkillSwap to manage
-                    internal workshops and knowledge sharing.</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
-                <div *ngFor="let club of clubs"
-                    class="text-center p-6 hover:bg-slate-50 rounded-2xl transition-all group">
-                    <div class="text-4xl mb-4 transform group-hover:scale-110 transition-transform">{{club.icon}}</div>
-                    <div class="font-black text-slate-900 text-base mb-1">{{club.name}}</div>
-                    <div class="text-xs text-slate-400 font-bold uppercase tracking-widest">{{ club.desc | translate }}
+            <div class="grid md:grid-cols-3 gap-12">
+                <div *ngFor="let step of howItWorks" class="bg-[var(--bg-secondary)] rounded-[3rem] p-12 hover:shadow-2xl transition-all duration-500 border border-[var(--border-color)] relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50/50 dark:bg-blue-900/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 gradient-enicar rounded-2xl flex items-center justify-center mb-8 text-2xl text-white font-black shadow-xl shadow-blue-500/20 group-hover:rotate-12 transition-transform">
+                            {{step.num}}
+                        </div>
+                        <h3 class="text-2xl font-black text-[var(--text-primary)] mb-4 tracking-tight tracking-loose-words">{{ step.title }}</h3>
+                        <p class="text-[var(--text-secondary)] leading-relaxed font-medium">{{ step.desc }}</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- CTA -->
-        <div class="bg-slate-900 rounded-[3rem] p-16 text-center text-white relative overflow-hidden shadow-2xl">
-            <div class="absolute inset-0 bg-enicar-blue opacity-10"></div>
-            <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl"></div>
-            <div class="relative z-10">
-                <h3 class="text-5xl font-black mb-6 tracking-tight">{{ 'ctaTitle' | translate }}</h3>
-                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed font-medium">
-                    {{ 'ctaSubtitle' | translate }}
+        <!-- Departments Grid -->
+        <div class="mb-32">
+             <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-[var(--text-primary)] mb-4 tracking-tighter tracking-loose-words uppercase">Our Departments</h2>
+                <div class="w-20 h-1.5 gradient-enicar mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div *ngFor="let dept of dynamicDepartments" class="group bg-[var(--bg-secondary)] rounded-[2.5rem] p-10 border border-[var(--border-color)] hover:border-enicar-blue/30 hover:shadow-2xl transition-all duration-500 text-center">
+                    <div class="w-20 h-20 mx-auto bg-[var(--bg-primary)] rounded-3xl flex items-center justify-center mb-8 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/40 group-hover:scale-110 transition-all duration-500">
+                        <lucide-icon [img]="dept.icon" class="w-10 h-10 text-[var(--text-secondary)] group-hover:text-enicar-blue"></lucide-icon>
+                    </div>
+                    <h3 class="text-xl font-black text-[var(--text-primary)] mb-3 tracking-tight tracking-loose-words">{{ dept.name }}</h3>
+                    <p class="text-[12px] text-[var(--text-secondary)] font-black uppercase tracking-widest">{{ dept.students }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Clubs Overlay -->
+        <div class="relative bg-slate-900 rounded-[4rem] p-20 mb-32 overflow-hidden shadow-2xl">
+            <div class="absolute top-0 right-0 w-[40rem] h-[40rem] bg-enicar-blue/20 rounded-full blur-[120px] -mr-48 -mt-48"></div>
+            <div class="relative z-10 text-center mb-16">
+                <h2 class="text-4xl font-black text-white mb-4 tracking-tighter tracking-loose-words uppercase">Active Communities</h2>
+                <p class="text-slate-400 font-medium max-w-2xl mx-auto text-lg leading-relaxed">
+                    Vibrant campus groups using SkillSwap to manage internal workshops and foster institutional excellence.
                 </p>
-                <button routerLink="/register"
-                    class="px-12 py-5 bg-white text-enicar-blue font-black text-xl rounded-2xl shadow-2xl hover:scale-105 hover:bg-slate-50 transition-all">
-                    {{ 'signUpFree' | translate }}
-                </button>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
+                <div *ngFor="let club of clubs" class="text-center p-8 bg-white/5 backdrop-blur-md rounded-[2.5rem] border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group">
+                    <div class="w-16 h-16 mx-auto bg-white/5 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform">
+                        <lucide-icon [img]="club.icon" class="w-8 h-8 text-blue-400"></lucide-icon>
+                    </div>
+                    <div class="font-black text-white text-lg mb-1 tracking-tight tracking-loose-words">{{club.name}}</div>
+                    <div class="text-[10px] text-slate-500 font-black uppercase tracking-widest">{{ club.desc }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Signature -->
+        <div class="gradient-enicar rounded-[4rem] p-20 text-center text-white relative overflow-hidden shadow-3xl">
+            <div class="absolute inset-0 opacity-10"></div>
+            <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-3xl"></div>
+            <div class="relative z-10">
+                <lucide-icon [img]="Sparkles" class="w-12 h-12 mx-auto mb-8 text-white/50"></lucide-icon>
+                <h3 class="text-5xl md:text-6xl font-black mb-8 tracking-tighter tracking-loose-words uppercase">Ready to start?</h3>
+                <p class="text-xl text-blue-50 mb-12 max-w-2xl mx-auto leading-relaxed font-black uppercase tracking-widest opacity-80">
+                    Join the exclusive skill exchange network of ENICarthage.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <button routerLink="/register" class="px-12 py-6 bg-white text-enicar-blue font-black text-xl rounded-2xl shadow-xl hover:scale-105 hover:bg-slate-50 transition-all uppercase tracking-widest">
+                        Initialize Profile
+                    </button>
+                    <button routerLink="/login" class="px-12 py-6 bg-slate-900/40 text-white font-black text-xl rounded-2xl border-2 border-white/20 backdrop-blur-md hover:bg-slate-900/60 transition-all uppercase tracking-widest">
+                        Portal Login
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <div class="bg-slate-950 border-t border-slate-900 mt-24">
-        <div class="max-w-7xl mx-auto px-6 py-16">
-            <div class="grid md:grid-cols-3 gap-12 text-white">
+    <!-- Institutional Footer -->
+    <footer class="bg-slate-950 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-3 gap-16 text-white text-center md:text-left">
                 <div>
-                    <h4 class="text-xl font-black mb-6 text-enicar-blue tracking-tight">SkillSwap ENICarthage</h4>
-                    <p class="text-slate-400 leading-relaxed font-medium">{{ 'footerDesc' | translate }}</p>
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-8">
+                        <div class="bg-white p-1 rounded-xl">
+                            <img src="assets/logo-enicar.png" class="w-8 h-8 object-contain">
+                        </div>
+                        <h4 class="text-2xl font-black tracking-tighter tracking-loose-words">SkillSwap</h4>
+                    </div>
+                    <p class="text-slate-500 leading-relaxed font-medium italic">
+                        "Empowering the next generation of engineers through collaborative knowledge sharing."
+                    </p>
                 </div>
                 <div>
-                    <h4 class="text-xl font-black mb-6 tracking-tight">{{ 'footerContact' | translate }}</h4>
-                    <p class="text-slate-400 font-medium mb-2">Email: support&#64;skillswap.enicar</p>
-                    <p class="text-slate-400 font-medium">ENICarthage, Ariana, Tunisia</p>
+                    <h4 class="text-xs font-black text-slate-500 uppercase tracking-[0.3em] mb-10">Contact Matrix</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center justify-center md:justify-start gap-4">
+                            <lucide-icon [img]="ShieldCheck" class="w-4 h-4 text-blue-500"></lucide-icon>
+                            <span class="text-slate-300 font-bold">support&#64;enicar.ucar.tn</span>
+                        </li>
+                        <li class="flex items-center justify-center md:justify-start gap-4">
+                            <lucide-icon [img]="Globe" class="w-4 h-4 text-blue-500"></lucide-icon>
+                            <span class="text-slate-300 font-bold">Ariana, Tunisia</span>
+                        </li>
+                    </ul>
                 </div>
                 <div>
-                    <h4 class="text-xl font-black mb-6 tracking-tight">{{ 'footerLinks' | translate }}</h4>
-                    <p class="text-slate-400 font-medium mb-2 hover:text-white cursor-pointer transition-colors">
-                        Official website: enicar.ucar.tn</p>
-                    <p class="text-slate-400 font-medium hover:text-white cursor-pointer transition-colors">FAQ &
-                        Support</p>
+                    <h4 class="text-xs font-black text-slate-500 uppercase tracking-[0.3em] mb-10">Directives</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-slate-400 font-black text-[11px] uppercase tracking-widest hover:text-white transition-colors">Privacy Protocols</a></li>
+                        <li><a href="#" class="text-slate-400 font-black text-[11px] uppercase tracking-widest hover:text-white transition-colors">Usage Terms</a></li>
+                        <li><a href="#" class="text-slate-400 font-black text-[11px] uppercase tracking-widest hover:text-white transition-colors">Institutional FAQ</a></li>
+                    </ul>
                 </div>
             </div>
-            <div
-                class="text-center mt-16 pt-8 border-t border-slate-900 text-slate-500 font-bold text-sm tracking-widest uppercase">
-                © 2026 SkillSwap ENICarthage. All rights reserved.
+            
+            <div class="mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-[10px] text-slate-600 font-black uppercase tracking-[0.4em]">
+                    © 2026 SkillSwap ENICarthage / System Overhaul v2.0
+                </div>
+                <div class="flex gap-8">
+                     <lucide-icon [img]="Rocket" class="w-5 h-5 text-slate-800"></lucide-icon>
+                     <lucide-icon [img]="Zap" class="w-5 h-5 text-slate-800"></lucide-icon>
+                     <lucide-icon [img]="Trophy" class="w-5 h-5 text-slate-800"></lucide-icon>
+                </div>
             </div>
         </div>
-    </div>
+    </footer>
 </div>

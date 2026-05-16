@@ -1,16 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { LucideAngularModule, Search, Book, Award, GraduationCap, Users, ArrowRight, Filter, SearchX, Plus, MoreHorizontal, ArrowUpRight } from 'lucide-angular';
+import { LucideAngularModule, Search, Book, Award, GraduationCap, Users, ArrowRight, Filter, SearchX, Plus, MoreHorizontal, ArrowUpRight, LayoutGrid, Zap, Rocket, ShieldCheck, Compass, Target, Star, Coins, X } from 'lucide-angular';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { SkillService, SkillDTO, TutorDTO } from '../../services/skill/skill.service';
-import { BookSessionDialogComponent } from '../../components/book-session-dialog/book-session-dialog.component';
+import { BookingModalComponent } from '../../components/booking-modal/booking-modal.component';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { AuthService } from '../../services/auth/auth.service';
 
 
-import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-skill-list',
@@ -20,24 +19,28 @@ import { TranslateModule } from '@ngx-translate/core';
     ReactiveFormsModule,
     LucideAngularModule,
     RouterModule,
-    MatDialogModule,
-    TranslateModule
-  ],
+    MatDialogModule, BookingModalComponent],
   templateUrl: './skill-list.component.html',
   styleUrl: './skill-list.component.scss'
 })
 export class SkillListComponent implements OnInit {
-  readonly Search = Search;
-  readonly Book = Book;
+  // Premium Icons
+  readonly Zap = Zap;
+  readonly Rocket = Rocket;
+  readonly ShieldCheck = ShieldCheck;
   readonly Award = Award;
+  readonly Search = Search;
+  readonly Compass = Compass;
+  readonly Target = Target;
   readonly GraduationCap = GraduationCap;
-  readonly Users = Users;
-  readonly ArrowRight = ArrowRight;
   readonly Filter = Filter;
+  readonly Grid = LayoutGrid;
+  readonly Coins = Coins;
+  readonly Star = Star;
+  readonly ArrowRight = ArrowRight;
   readonly SearchX = SearchX;
-  readonly Plus = Plus;
-  readonly MoreHorizontal = MoreHorizontal;
-  readonly ArrowUpRight = ArrowUpRight;
+  readonly LayoutGrid = LayoutGrid;
+  readonly X = X;
 
   searchControl = new FormControl('');
   allSkills: SkillDTO[] = [];  // all approved teach skills
@@ -91,8 +94,8 @@ export class SkillListComponent implements OnInit {
     });
   }
 
-  selectCategory(category: string) {
-    if (this.selectedCategory === category) {
+  selectCategory(category: string | null) {
+    if (category === null || this.selectedCategory === category) {
       this.selectedCategory = null;
     } else {
       this.selectedCategory = category;
@@ -100,12 +103,14 @@ export class SkillListComponent implements OnInit {
     this.applyFilter();
   }
 
-  openBookingDialog(skill: SkillDTO) {
+  openBookingDialog(skill: SkillDTO & {skillId?: number}) {
     this.selectedSkillForTutors = skill;
     this.loadingTutors = true;
     this.tutors = [];
 
-    this.skillService.getTutorsBySkill(skill.id).subscribe({
+    const targetSkillId = skill.skillId || skill.id;
+
+    this.skillService.getTutorsBySkill(targetSkillId).subscribe({
       next: (tutors) => {
         this.tutors = tutors;
         this.loadingTutors = false;
@@ -120,24 +125,26 @@ export class SkillListComponent implements OnInit {
     });
   }
 
+  selectedBookingSkill: any = null;
+  isBookingModalOpen = false;
+
   selectTutorAndBook(tutor: TutorDTO) {
     if (!this.selectedSkillForTutors) return;
 
-    const dialogRef = this.dialog.open(BookSessionDialogComponent, {
-      width: '500px',
-      data: {
-        skill: this.selectedSkillForTutors,
-        teacherId: tutor.userId,
-        teacherName: tutor.fullName
-      }
-    });
+    this.selectedBookingSkill = {
+      ...this.selectedSkillForTutors,
+      userId: tutor.userId,
+      userName: tutor.fullName
+    };
 
-    dialogRef.afterClosed().subscribe((result: any) => {
-      if (result?.success) {
-        // Handle success (maybe refresh list or show toast)
-        this.selectedSkillForTutors = null;
-      }
-    });
+    this.selectedSkillForTutors = null;
+    this.tutors = [];
+    this.isBookingModalOpen = true;
+  }
+
+  closeBookingModal() {
+    this.isBookingModalOpen = false;
+    this.selectedBookingSkill = null;
   }
 
   closeTutorSelection() {

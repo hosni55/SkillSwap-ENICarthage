@@ -1,0 +1,100 @@
+<div class="min-h-screen bg-[var(--bg-primary)] pt-24 pb-12 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-6">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-enicar-blue dark:bg-blue-600 rounded-2xl shadow-lg shadow-blue-500/10 text-white">
+                    <lucide-icon [img]="Zap" class="w-6 h-6"></lucide-icon>
+                </div>
+                <div>
+                    <h1 class="text-4xl font-black text-[var(--text-primary)] tracking-tighter tracking-loose-words">Explore Community</h1>
+                    <p class="text-[var(--text-secondary)] font-medium">Discover and connect with talented students across campus.</p>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="relative w-full md:w-96">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <lucide-icon [img]="SearchIcon" class="text-[var(--text-secondary)] w-5 h-5"></lucide-icon>
+                </div>
+                <input type="text" [(ngModel)]="searchQuery" (input)="filterStudents()" 
+                    placeholder="Search by name or department..."
+                    class="w-full pl-12 pr-4 py-3.5 bg-[var(--bg-secondary)] border-2 border-[var(--border-color)] text-[var(--text-primary)] rounded-2xl focus:ring-4 focus:ring-enicar-blue/20 dark:focus:ring-blue-400/20 focus:border-enicar-blue dark:focus:border-blue-400 transition-all outline-none font-medium shadow-sm placeholder:text-[var(--text-secondary)]">
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="flex flex-col items-center justify-center py-20">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-enicar-blue dark:border-blue-400 mb-4"></div>
+            <p class="text-[var(--text-secondary)] font-bold tracking-widest uppercase text-sm">Loading Grid</p>
+        </div>
+
+        <!-- Student Grid -->
+        <div *ngIf="!loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div *ngFor="let student of filteredStudents" 
+                class="bg-[var(--bg-secondary)] rounded-[2rem] p-6 border border-[var(--border-color)] shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group relative flex flex-col items-center text-center">
+                
+                <!-- Profile Avatar -->
+                <div class="relative mb-6">
+                    <div class="w-24 h-24 rounded-[2.5rem] bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center text-white text-3xl font-black shadow-xl group-hover:scale-105 transition-transform duration-500 border-4 border-[var(--border-color)] overflow-hidden">
+                        <img *ngIf="student.profilePicture" [src]="student.profilePicture" 
+                                class="w-full h-full object-cover">
+                        <span *ngIf="!student.profilePicture">{{ getInitials(student.fullName) }}</span>
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 bg-emerald-500 w-6 h-6 rounded-full border-4 border-[var(--bg-secondary)] shadow-sm ring-1 ring-emerald-100"></div>
+                        <div *ngIf="student?.averageRating && (student.averageRating || 0) > 4.5" class="absolute -top-3 -right-3 bg-amber-400 text-white p-1.5 rounded-xl shadow-lg animate-bounce">
+                            <lucide-icon [img]="Award" class="w-4 h-4"></lucide-icon>
+                        </div>
+                </div>
+
+                <!-- Info -->
+                <h3 class="text-xl font-black text-[var(--text-primary)] mb-1 tracking-tight">{{ student.fullName }}</h3>
+                <p class="text-[10px] text-enicar-blue dark:text-blue-400 font-black uppercase tracking-widest mb-4 bg-blue-50 dark:bg-blue-900/40 px-3 py-1.5 rounded-full border border-blue-100 dark:border-blue-800">
+                    {{ student.department || 'General Student' }}
+                </p>
+
+                <!-- Stats -->
+                <div class="flex items-center justify-center gap-2 w-full mb-8 border-t border-b border-[var(--border-color)] py-4">
+                    <div class="text-center flex-1">
+                        <div class="text-[13px] font-black text-[var(--text-primary)] flex items-center justify-center gap-1">
+                            <lucide-icon [img]="StarIcon" class="w-3.5 h-3.5 text-amber-500"></lucide-icon> 
+                            {{ student.averageRating || 0 | number:'1.1-1' }}
+                        </div>
+                        <div class="text-[8px] text-[var(--text-secondary)] font-black uppercase tracking-widest mt-1">Rating</div>
+                    </div>
+                    <div class="w-px h-6 bg-[var(--border-color)]"></div>
+                    <div class="text-center flex-1">
+                        <div class="text-[13px] font-black text-[var(--text-primary)] flex items-center justify-center gap-1">
+                            <lucide-icon [img]="Zap" class="w-3.5 h-3.5 text-emerald-500"></lucide-icon>
+                            {{ student.skillsCount || 0 }}
+                        </div>
+                        <div class="text-[8px] text-[var(--text-secondary)] font-black uppercase tracking-widest mt-1">Skills</div>
+                    </div>
+                    <div class="w-px h-6 bg-[var(--border-color)]"></div>
+                    <div class="text-center flex-1">
+                        <div class="text-[13px] font-black text-[var(--text-primary)] flex items-center justify-center gap-1">
+                            <lucide-icon [img]="GraduationCap" class="w-3.5 h-3.5 text-blue-500 dark:text-blue-400"></lucide-icon>
+                            {{ student.totalSessions || 0 }}
+                        </div>
+                        <div class="text-[8px] text-[var(--text-secondary)] font-black uppercase tracking-widest mt-1">Classes</div>
+                    </div>
+                </div>
+
+                <!-- Action -->
+                <a [routerLink]="['/profile', student.id]" 
+                    class="w-full py-4 bg-slate-900 dark:bg-enicar-blue text-white font-black text-[11px] uppercase tracking-[0.2em] rounded-2xl hover:bg-enicar-blue dark:hover:bg-blue-600 transition-all duration-300 flex justify-center items-center gap-2 group-hover:shadow-xl active:scale-95">
+                    View Profile
+                    <lucide-icon [img]="Rocket" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></lucide-icon>
+                </a>
+            </div>
+            
+            <!-- Empty State -->
+            <div *ngIf="filteredStudents.length === 0" class="col-span-full py-28 text-center bg-[var(--bg-secondary)] rounded-[3rem] border-2 border-dashed border-[var(--border-color)] italic">
+                <lucide-icon [img]="SearchIcon" class="w-16 h-16 mx-auto text-[var(--text-secondary)] mb-6"></lucide-icon>
+                <h3 class="text-2xl font-black text-[var(--text-primary)] mb-2 tracking-loose-words">No students found</h3>
+                <p class="text-[var(--text-secondary)] font-medium tracking-tight">Try adjusting your search query or filters.</p>
+            </div>
+        </div>
+    </div>
+</div>

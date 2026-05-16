@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { AuthenticationRequest, AuthenticationResponse, RegisterRequest, University } from '../../models/auth.models';
 import { environment } from '../../../environments/environment';
+import { ChatService } from '../../core/services/chat.service';
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +24,8 @@ export class AuthService {
 
   constructor(
     private http: HttpClient,
-    private router: Router
+    private router: Router,
+    private chatService: ChatService
   ) { }
 
   getUniversities(): Observable<University[]> {
@@ -51,6 +53,7 @@ export class AuthService {
   }
 
   logout(): void {
+    this.chatService.disconnect();
     localStorage.removeItem(this.tokenKey);
     localStorage.removeItem(this.refreshTokenKey);
     localStorage.removeItem(this.userKey);

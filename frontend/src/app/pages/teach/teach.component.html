@@ -1,119 +1,254 @@
-<div class="min-h-screen bg-gray-50/50 pb-20">
-    <!-- Header -->
-    <div class="bg-white border-b border-gray-100 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <button (click)="goBack()"
-                class="flex items-center space-x-2 text-gray-500 hover:text-slate-900 transition font-bold">
-                <lucide-icon [img]="ChevronLeft" class="w-5 h-5"></lucide-icon>
-                <span>{{ 'common.back' | translate }}</span>
+<div class="min-h-screen bg-[var(--bg-primary)] pt-24 pb-24 transition-colors duration-300">
+    <div class="max-w-4xl mx-auto px-6">
+        
+        <!-- Header Section (Ultra-High-End) -->
+        <div class="mb-16 text-center animate-fade-in">
+            <div class="inline-flex items-center gap-3 px-6 py-3 bg-[var(--bg-secondary)] text-enicar-blue dark:text-blue-400 rounded-2xl text-[12px] font-black uppercase tracking-[0.25em] mb-8 border border-[var(--border-color)] shadow-xl shadow-slate-200/40">
+                <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_12px_rgba(16,185,129,0.5)]"></div>
+                Mentor Hub Excellence
+            </div>
+            <h1 class="text-6xl md:text-7xl font-black text-[var(--text-primary)] tracking-tighter mb-6 leading-[0.95]">Impact Through<br/><span class="text-enicar-blue dark:text-blue-400">Knowledge.</span></h1>
+            <p class="text-[var(--text-secondary)] text-xl font-medium max-w-xl mx-auto leading-relaxed">Elevate your academic legacy by mentoring the next generation of engineers.</p>
+        </div>
+
+        <!-- tab switcher (Glassmorphism inspired)  -->
+        <div class="flex p-2 bg-[var(--bg-secondary)]/80 backdrop-blur-xl border border-[var(--border-color)] rounded-[3rem] shadow-2xl shadow-slate-200/60 mb-14 max-w-sm mx-auto relative z-[60]">
+            <button (click)="activeTab = 'POST_SESSION'"
+                [class]="'flex-1 flex items-center justify-center gap-3 py-5 rounded-[2.5rem] text-[12px] font-black uppercase tracking-[0.2em] transition-all duration-500 ' + 
+                (activeTab === 'POST_SESSION' ? 'bg-slate-900 dark:bg-enicar-blue text-white shadow-2xl shadow-slate-900/40' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]')">
+                <lucide-icon [img]="Rocket" class="w-4 h-4" [class.animate-bounce]="activeTab === 'POST_SESSION'"></lucide-icon>
+                Launch
             </button>
-            <div class="flex items-center space-x-3">
-                <div class="bg-gradient-to-r from-cyan-400 to-purple-500 p-2 rounded-lg">
-                    <lucide-icon [img]="Sparkles" class="w-5 h-5 text-white"></lucide-icon>
-                </div>
-                <h1 class="text-xl font-black text-slate-900 tracking-tight">{{ 'teach.title' | translate }}</h1>
-            </div>
-            <div class="w-20"></div> <!-- Spacer for centering -->
-        </div>
-    </div>
-
-    <div class="max-w-3xl mx-auto px-6 py-12">
-        <!-- Success State -->
-        <div *ngIf="success"
-            class="bg-white rounded-[32px] shadow-2xl shadow-purple-100 p-12 text-center border border-purple-100 animate-in fade-in zoom-in duration-500">
-            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <lucide-icon [img]="CheckCircle" class="w-10 h-10 text-green-600"></lucide-icon>
-            </div>
-            <h2 class="text-3xl font-black text-slate-900 mb-4">{{ 'teach.success' | translate }}</h2>
-            <p class="text-gray-500 font-medium mb-10">{{ 'teach.successDesc' | translate }}</p>
-            <div class="flex items-center justify-center space-x-2 text-purple-600 font-bold">
-                <span class="animate-pulse">{{ 'teach.redirecting' | translate }}</span>
-                <lucide-icon [img]="ArrowRight" class="w-4 h-4"></lucide-icon>
-            </div>
+            <button (click)="activeTab = 'ADD_SKILL'"
+                [class]="'flex-1 flex items-center justify-center gap-3 py-5 rounded-[2.5rem] text-[12px] font-black uppercase tracking-[0.2em] transition-all duration-500 ' + 
+                (activeTab === 'ADD_SKILL' ? 'bg-slate-900 dark:bg-enicar-blue text-white shadow-2xl shadow-slate-900/40' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]')">
+                <lucide-icon [img]="Zap" class="w-4 h-4" [class.animate-pulse]="activeTab === 'ADD_SKILL'"></lucide-icon>
+                Expertise
+            </button>
         </div>
 
-        <!-- Form State -->
-        <form *ngIf="!success" [formGroup]="teachForm" (ngSubmit)="onSubmit()" class="space-y-8">
-            <!-- Step 1: Select Skill -->
-            <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 p-8">
-                <div class="flex items-center space-x-3 mb-8">
-                    <div class="bg-cyan-50 p-2.5 rounded-xl text-cyan-600 font-black">01</div>
-                    <h3 class="text-xl font-black text-slate-900">{{ 'teach.selectSkill' | translate }}</h3>
+        <!-- Content Area -->
+        <div class="relative z-10 animate-fade-in">
+            
+            <!-- Tab 1: POST SESSION -->
+            <div *ngIf="activeTab === 'POST_SESSION'" class="bg-[var(--bg-secondary)] rounded-[4rem] p-12 md:p-20 border border-[var(--border-color)] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.06)] relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-enicar-blue/5 rounded-full blur-3xl"></div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-16 relative">
+                    <div class="w-28 h-28 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-[2.5rem] flex items-center justify-center text-5xl shadow-2xl shadow-blue-500/30 transform -rotate-3">
+                        <lucide-icon [img]="Sparkles" class="w-12 h-12 text-white"></lucide-icon>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-black text-[var(--text-primary)] tracking-tighter mb-2">Plan Your Mission</h2>
+                        <p class="text-[var(--text-secondary)] text-lg font-semibold tracking-wide">Ready to inspire? Define your upcoming mentoring session.</p>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    <button type="button" *ngFor="let skill of availableSkills" (click)="onSkillSelect(skill)"
-                        [class]="'p-4 rounded-2xl border-2 transition text-center group ' + 
-              (selectedSkill?.id === skill.id ? 'border-purple-600 bg-purple-50' : 'border-gray-50 bg-gray-50/50 hover:bg-white hover:border-purple-200 shadow-sm hover:shadow-lg')">
-                        <div class="text-2xl mb-2 group-hover:scale-110 transition">🎓</div>
-                        <div
-                            [class]="'text-sm font-bold ' + (selectedSkill?.id === skill.id ? 'text-purple-700' : 'text-slate-700')">
-                            {{ skill.name }}
-                        </div>
-                    </button>
-                </div>
-                <div *ngIf="teachForm.get('skillId')?.touched && teachForm.get('skillId')?.invalid"
-                    class="mt-4 text-red-500 text-xs font-bold flex items-center">
-                    <lucide-icon [img]="Info" class="w-3 h-3 mr-1"></lucide-icon>
-                    {{ 'teach.skillRequired' | translate }}
-                </div>
-            </div>
-
-            <!-- Step 2: Details & Proficiency -->
-            <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 p-8">
-                <div class="flex items-center space-x-3 mb-8">
-                    <div class="bg-purple-50 p-2.5 rounded-xl text-purple-600 font-black">02</div>
-                    <h3 class="text-xl font-black text-slate-900">{{ 'teach.proficiencyTitle' | translate }}</h3>
-                </div>
-
-                <div class="space-y-6">
-                    <div>
-                        <label class="block text-sm font-black text-slate-700 mb-3 uppercase tracking-wider">{{
-                            'teach.levelLabel' | translate }}</label>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <label *ngFor="let level of proficiencyLevels" class="cursor-pointer">
-                                <input type="radio" formControlName="proficiency" [value]="level.value"
-                                    class="hidden peer">
-                                <div
-                                    class="p-3 text-center rounded-xl border-2 border-gray-50 bg-gray-50/50 peer-checked:border-purple-600 peer-checked:bg-purple-50 peer-checked:text-purple-700 font-bold transition text-sm text-gray-500">
-                                    {{ level.labelKey | translate }}
-                                </div>
+                <div class="space-y-16">
+                     <!-- Session Mode Explorer -->
+                     <div class="space-y-6">
+                        <div class="flex items-center justify-between px-2">
+                            <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-slate-900 dark:bg-enicar-blue text-white flex items-center justify-center text-[10px]">01</span>
+                                Interactive Medium
                             </label>
                         </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <button (click)="sessionMode = 'ONLINE'"
+                                [class]="'group relative h-28 rounded-[2.5rem] border-2 transition-all duration-500 flex flex-col items-center justify-center ' + 
+                                (sessionMode === 'ONLINE' ? 'border-enicar-blue bg-blue-50/30 dark:bg-blue-900/40 shadow-xl' : 'border-[var(--border-color)] bg-[var(--bg-primary)] hover:bg-[var(--bg-secondary)] hover:border-slate-300 dark:hover:border-slate-600')">
+                                <div [class]="'text-3xl mb-1 transition-transform group-hover:scale-125 flex items-center justify-center ' + (sessionMode === 'ONLINE' ? 'text-enicar-blue dark:text-blue-400' : 'text-[var(--text-secondary)]')">
+                                    <lucide-icon [img]="Globe" class="w-10 h-10"></lucide-icon>
+                                </div>
+                                <div [class]="'text-[12px] font-black uppercase tracking-widest transition-colors ' + (sessionMode === 'ONLINE' ? 'text-enicar-blue dark:text-blue-400' : 'text-[var(--text-secondary)]')">Remote Mastery</div>
+                            </button>
+                            <button (click)="sessionMode = 'IN_PERSON'"
+                                [class]="'group relative h-28 rounded-[2.5rem] border-2 transition-all duration-500 flex flex-col items-center justify-center ' + 
+                                (sessionMode === 'IN_PERSON' ? 'border-amber-500 bg-amber-50/30 dark:bg-amber-900/40 shadow-xl' : 'border-[var(--border-color)] bg-[var(--bg-primary)] hover:bg-[var(--bg-secondary)] hover:border-slate-300 dark:hover:border-slate-600')">
+                                <div [class]="'text-3xl mb-1 transition-transform group-hover:scale-125 flex items-center justify-center ' + (sessionMode === 'IN_PERSON' ? 'text-amber-500 dark:text-amber-400' : 'text-[var(--text-secondary)]')">
+                                    <lucide-icon [img]="MapPin" class="w-10 h-10"></lucide-icon>
+                                </div>
+                                <div [class]="'text-[12px] font-black uppercase tracking-widest transition-colors ' + (sessionMode === 'IN_PERSON' ? 'text-amber-600 dark:text-amber-400' : 'text-[var(--text-secondary)]')">Campus Direct</div>
+                            </button>
+                        </div>
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-black text-slate-700 mb-3 uppercase tracking-wider">{{
-                            'teach.descLabel' | translate }}</label>
-                        <textarea formControlName="description" rows="4"
-                            class="w-full bg-gray-50 border-2 border-gray-50 rounded-2xl p-4 text-slate-900 outline-none focus:bg-white focus:border-purple-200 transition font-medium"
-                            [placeholder]="'teach.descPlaceholder' | translate"></textarea>
-                        <div *ngIf="teachForm.get('description')?.touched && teachForm.get('description')?.invalid"
-                            class="mt-2 text-red-500 text-xs font-bold flex items-center">
-                            <lucide-icon [img]="Info" class="w-3 h-3 mr-1"></lucide-icon>
-                            {{ 'teach.descRequired' | translate }}
+                    <!-- Visual Skill Picker -->
+                    <div class="space-y-6">
+                        <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-2 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px]">02</span>
+                            Core Expertise
+                        </label>
+                        <div *ngIf="myApprovedSkills.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-h-[350px] overflow-y-auto pr-2 custom-scrollbar">
+                            <button *ngFor="let s of myApprovedSkills" (click)="selectedSkillId = s.id"
+                                [class]="'group p-8 rounded-[2.5rem] border-2 flex items-center gap-6 transition-all duration-300 ' + 
+                                (selectedSkillId === s.id ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-900/40 shadow-xl translate-y-[-4px]' : 'border-[var(--border-color)] bg-[var(--bg-primary)] hover:bg-[var(--bg-secondary)] hover:border-slate-300 dark:hover:border-slate-600')">
+                                <div [class]="'w-14 h-14 rounded-3xl flex items-center justify-center text-3xl shadow-lg transition-transform group-hover:scale-110 ' + 
+                                    (selectedSkillId === s.id ? 'bg-emerald-500 text-white' : 'bg-[var(--bg-secondary)] text-[var(--text-primary)]')">
+                                    <lucide-icon [img]="GraduationCap" class="w-8 h-8"></lucide-icon>
+                                </div>
+                                <div class="text-left flex-grow">
+                                    <div class="text-lg font-black text-[var(--text-primary)] leading-tight mb-0.5">{{s.name}}</div>
+                                    <div class="text-[11px] text-[var(--text-secondary)] font-black uppercase tracking-widest flex items-center gap-2">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                                        {{s.category}}
+                                    </div>
+                                </div>
+                                <lucide-icon *ngIf="selectedSkillId === s.id" [img]="ShieldCheck" class="w-6 h-6 text-emerald-500 animate-scale-in"></lucide-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Date, Time, Duration Grid (Luxury Spacing) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="space-y-4">
+                            <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-2">Launch Date</label>
+                            <div class="relative">
+                                <div class="absolute left-8 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-900/40 flex items-center justify-center z-10 pointer-events-none">
+                                    <lucide-icon [img]="CalendarDays" class="w-4 h-4 text-enicar-blue dark:text-blue-400"></lucide-icon>
+                                </div>
+                                <input type="date" [(ngModel)]="sessionDate"
+                                    class="w-full h-24 pl-20 pr-10 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[2rem] focus:ring-8 focus:ring-enicar-blue/5 focus:border-enicar-blue focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl shadow-sm">
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-2">Start Time</label>
+                            <div class="relative">
+                                <div class="absolute left-8 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 flex items-center justify-center z-10 pointer-events-none">
+                                    <lucide-icon [img]="Timer" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></lucide-icon>
+                                </div>
+                                <input type="time" [(ngModel)]="sessionTime"
+                                    class="w-full h-24 pl-20 pr-10 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[2rem] focus:ring-8 focus:ring-emerald-500/5 focus:border-emerald-500 focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="space-y-4">
+                            <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-2">Training Pulse</label>
+                            <div class="relative group">
+                                <div class="absolute left-8 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-900/40 flex items-center justify-center z-10 pointer-events-none group-focus-within:bg-purple-100 transition-colors">
+                                    <lucide-icon [img]="Timer" class="w-4 h-4 text-purple-600 dark:text-purple-400"></lucide-icon>
+                                </div>
+                                <select [(ngModel)]="sessionDuration"
+                                    class="w-full h-24 pl-20 pr-12 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[2rem] focus:ring-8 focus:ring-purple-500/5 focus:border-purple-500 focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl appearance-none cursor-pointer shadow-sm">
+                                    <option [value]="30">30 Mins Speed</option>
+                                    <option [value]="60">60 Mins Deep</option>
+                                    <option [value]="90">90 Mins Master</option>
+                                    <option [value]="120">120 Mins Intensive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-2">Knowledge Seats</label>
+                            <div class="relative">
+                                <div class="absolute left-8 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-orange-50 dark:bg-orange-900/40 flex items-center justify-center z-10 pointer-events-none">
+                                    <lucide-icon [img]="Users2" class="w-4 h-4 text-orange-600 dark:text-orange-400"></lucide-icon>
+                                </div>
+                                <input type="number" [(ngModel)]="sessionMaxParticipants" min="1" max="50"
+                                    class="w-full h-24 pl-20 pr-10 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[2rem] focus:ring-8 focus:ring-orange-500/5 focus:border-orange-500 focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                         <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-4">Executive Briefing</label>
+                         <textarea [(ngModel)]="sessionNote" rows="4"
+                            placeholder="Briefly outline the target outcomes for this session..."
+                            class="w-full px-10 py-10 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[3rem] focus:ring-8 focus:ring-enicar-blue/5 focus:border-enicar-blue focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl resize-none shadow-sm placeholder:text-[var(--text-secondary)]"></textarea>
+                    </div>
+
+                    <div class="pt-8">
+                        <button (click)="postSession()" [disabled]="loading"
+                            class="w-full h-28 bg-slate-900 dark:bg-enicar-blue text-white rounded-[2.5rem] font-black text-sm uppercase tracking-[0.4em] hover:bg-enicar-blue dark:hover:bg-blue-600 hover:shadow-[0_20px_50px_rgba(0,82,165,0.4)] transition-all active:scale-[0.97] flex items-center justify-center gap-6 disabled:opacity-50 group">
+                            <span *ngIf="!loading">Confirm & Broadcast Session</span>
+                            <div *ngIf="loading" class="w-10 h-10 border-4 border-white/20 border-t-white rounded-full animate-spin"></div>
+                            <lucide-icon *ngIf="!loading" [img]="ArrowRightCircle" class="w-6 h-6 group-hover:translate-x-3 transition-transform"></lucide-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: ADD SKILL -->
+            <div *ngIf="activeTab === 'ADD_SKILL'" class="bg-[var(--bg-secondary)] rounded-[4rem] p-12 md:p-20 border border-[var(--border-color)] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.06)] relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl"></div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-16 relative">
+                    <div class="w-28 h-28 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-[2.5rem] flex items-center justify-center text-5xl shadow-2xl shadow-emerald-400/30 transform rotate-3">
+                        <lucide-icon [img]="Zap" class="w-12 h-12 text-white"></lucide-icon>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-black text-[var(--text-primary)] tracking-tighter mb-2">Claim Your Talent</h2>
+                        <p class="text-[var(--text-secondary)] text-lg font-semibold tracking-wide">Register your expertise to get certified for teaching.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-14">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="space-y-4">
+                            <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-4">Expertise Title</label>
+                            <input type="text" [(ngModel)]="skillName" placeholder="e.g. Masterful UI/UX Design..."
+                                class="w-full h-24 px-10 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[2rem] focus:ring-8 focus:ring-emerald-500/5 focus:border-emerald-500 focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl shadow-sm placeholder:text-[var(--text-secondary)]">
+                        </div>
+                        <div class="space-y-4">
+                            <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-4">Strategic Pillar</label>
+                            <select [(ngModel)]="category"
+                                class="w-full h-24 px-10 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[2rem] focus:ring-8 focus:ring-emerald-500/5 focus:border-emerald-500 focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl appearance-none cursor-pointer shadow-sm">
+                                <option>Programming</option>
+                                <option>Embedded Systems</option>
+                                <option>Creative Design</option>
+                                <option>Modern Languages</option>
+                                <option>Soft Skills</option>
+                                <option>Business Intelligence</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-4">Proficiency Baseline</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div *ngFor="let level of levels" (click)="selectProficiency(level.name)"
+                                [class]="'cursor-pointer p-8 rounded-[3rem] border-2 transition-all duration-500 text-center group relative ' + 
+                                (proficiency === level.name ? 'border-enicar-blue bg-blue-50/50 dark:bg-blue-900/40 shadow-2xl scale-105 z-10' : 'border-[var(--border-color)] bg-[var(--bg-primary)] hover:border-slate-300 dark:hover:border-slate-600 hover:bg-[var(--bg-secondary)]')">
+                                <div class="w-16 h-16 mx-auto mb-4 bg-[var(--bg-secondary)]/50 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-125 group-hover:rotate-6">
+                                    <lucide-icon [img]="level.icon" [class]="'w-8 h-8 ' + (proficiency === level.name ? 'text-enicar-blue dark:text-blue-400' : 'text-[var(--text-secondary)]')"></lucide-icon>
+                                </div>
+                                <div [class]="'text-[12px] font-black uppercase tracking-widest leading-none ' + 
+                                (proficiency === level.name ? 'text-enicar-blue dark:text-blue-400' : 'text-[var(--text-secondary)]')">{{level.name}}</div>
+                                <div *ngIf="proficiency === level.name" class="absolute -top-3 -right-3 w-8 h-8 bg-enicar-blue text-white rounded-full flex items-center justify-center animate-bounce shadow-lg">
+                                    <lucide-icon [img]="ShieldCheck" class="w-4 h-4"></lucide-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                         <label class="text-[13px] font-black text-[var(--text-primary)] uppercase tracking-widest px-4">Mentor Professional Profile</label>
+                         <textarea [(ngModel)]="description" rows="4"
+                            placeholder="Draft a compelling description of your technical journey..."
+                            class="w-full px-10 py-10 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-[3rem] focus:ring-8 focus:ring-emerald-500/5 focus:border-emerald-500 focus:bg-[var(--bg-secondary)] outline-none transition-all font-black text-[var(--text-primary)] text-xl resize-none shadow-sm placeholder:text-[var(--text-secondary)]"></textarea>
+                    </div>
+
+                    <div class="pt-8">
+                        <button (click)="addSkill()" [disabled]="loading"
+                            class="w-full h-28 bg-slate-900 dark:bg-enicar-blue text-white rounded-[2.5rem] font-black text-sm uppercase tracking-[0.4em] hover:bg-emerald-600 dark:hover:bg-blue-600 hover:shadow-[0_20px_50px_rgba(16,185,129,0.3)] transition-all active:scale-[0.97] flex items-center justify-center gap-6 disabled:opacity-50 group">
+                            <span *ngIf="!loading">Register Expertise Hub</span>
+                            <div *ngIf="loading" class="w-10 h-10 border-4 border-white/20 border-t-white rounded-full animate-spin"></div>
+                            <lucide-icon *ngIf="!loading" [img]="Send" class="w-6 h-6 group-hover:-translate-y-3 group-hover:translate-x-3 transition-transform"></lucide-icon>
+                        </button>
+                        <div class="mt-12 p-8 bg-slate-900 rounded-[2.5rem] text-center border border-white/10 shadow-2xl">
+                            <div class="flex items-center justify-center gap-4 text-white">
+                                <lucide-icon [img]="ShieldAlert" class="w-6 h-6 text-amber-400"></lucide-icon>
+                                <p class="text-[12px] font-black uppercase tracking-[0.2em]">Institutional Verification Required</p>
+                            </div>
+                            <p class="text-slate-400 text-xs mt-3 font-medium">All new competencies undergo rigorous school administration review.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Submit Section -->
-            <div class="flex items-center justify-between p-8 bg-slate-900 rounded-3xl shadow-2xl">
-                <div class="hidden sm:block">
-                    <div class="text-[10px] font-black text-cyan-400 uppercase tracking-widest mb-1">{{ 'teach.ready' |
-                        translate }}</div>
-                    <div class="text-white font-bold">{{ 'teach.gainCredits' | translate }}</div>
-                </div>
-                <button type="submit" [disabled]="teachForm.invalid || isSubmitting"
-                    class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-black rounded-2xl hover:shadow-xl hover:scale-105 transition disabled:opacity-50 disabled:scale-100 flex items-center justify-center space-x-2">
-                    <span *ngIf="!isSubmitting">{{ 'teach.publish' | translate }}</span>
-                    <span *ngIf="isSubmitting" class="flex items-center space-x-2">
-                        <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                        <span>{{ 'common.processing' | translate }}</span>
-                    </span>
-                    <lucide-icon *ngIf="!isSubmitting" [img]="ArrowRight" class="w-5 h-5"></lucide-icon>
-                </button>
-            </div>
-        </form>
+        </div>
+
     </div>
 </div>

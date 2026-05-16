@@ -8,7 +8,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { SessionService, SessionRequest } from '../../services/session.service';
 import { SkillDTO } from '../../services/skill/skill.service';
 
@@ -24,9 +23,7 @@ import { SkillDTO } from '../../services/skill/skill.service';
         MatSelectModule,
         MatButtonModule,
         MatDatepickerModule,
-        MatNativeDateModule,
-        TranslateModule
-    ],
+        MatNativeDateModule],
     templateUrl: './book-session-dialog.component.html',
     styleUrl: './book-session-dialog.component.scss'
 })

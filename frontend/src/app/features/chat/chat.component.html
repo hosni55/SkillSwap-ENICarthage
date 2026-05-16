@@ -39,11 +39,22 @@
         </div>
 
         <div class="chat-input-area">
-            <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" placeholder="Type a message..."
-                class="chat-input">
-            <button (click)="sendMessage()" class="send-btn" [disabled]="!newMessage.trim()">
-                <span class="material-icons">send</span>
-            </button>
+            <!-- Session request context banner (shown when message is pre-filled) -->
+            <div *ngIf="newMessage && !hasStartedTyping" class="prefill-banner">
+                <span class="prefill-icon">📋</span>
+                <span>Session request pre-filled — review and send, or edit freely.</span>
+                <button (click)="clearPrefill()" class="prefill-clear">✕</button>
+            </div>
+            
+            <div class="chat-input-wrapper">
+                <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()"
+                    (input)="hasStartedTyping = true"
+                    placeholder="Type a message..."
+                    class="chat-input">
+                <button (click)="sendMessage()" class="send-btn" [disabled]="!newMessage.trim()">
+                    <span class="material-icons">send</span>
+                </button>
+            </div>
         </div>
     </div>
 

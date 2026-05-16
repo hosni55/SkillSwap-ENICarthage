@@ -3,68 +3,76 @@ import { CommonModule } from '@angular/common';
 import { SkillService, SkillDTO } from '../../services/skill/skill.service';
 import { ToastService } from '../../services/toast/toast.service';
 import { LucideAngularModule, Check, X, User, BookOpen } from 'lucide-angular';
-import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-skill-moderation',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, TranslateModule],
+  imports: [CommonModule, LucideAngularModule],
   template: `
-    <div class="p-8">
-      <div class="mb-8">
-        <h1 class="text-3xl font-black text-enicar-blue mb-2 tracking-tight">Skill Moderation</h1>
-        <p class="text-gray-500">Review and approve new teaching expertise requests from students.</p>
+    <div class="space-y-10 animate-fade-in py-4 pb-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h1 class="text-4xl font-black text-enicar-blue dark:text-blue-400 tracking-tighter mb-2 uppercase flex items-center gap-4">
+            <lucide-icon [img]="BookOpen" class="w-10 h-10 text-blue-500"></lucide-icon>
+            Skill Moderation
+          </h1>
+          <p class="text-[var(--text-secondary)] font-black text-[10px] uppercase tracking-[0.3em] opacity-60">Reviewing teaching expertise requests</p>
+        </div>
       </div>
 
-      <div *ngIf="pendingRequests.length === 0" class="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-gray-100">
-        <div class="text-5xl mb-4">✨</div>
-        <h3 class="text-xl font-bold text-gray-900 mb-2">No pending requests</h3>
-        <p class="text-gray-500">The moderation queue is clear. Good job!</p>
+      <div *ngIf="pendingRequests.length === 0" class="bg-[var(--bg-secondary)] rounded-[2.5rem] border-2 border-dashed border-[var(--border-color)] p-20 text-center shadow-2xl shadow-black/5">
+        <div class="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-8 text-3xl">
+          ✨
+        </div>
+        <h3 class="text-2xl font-black text-[var(--text-primary)] tracking-tight">Queue is Clear!</h3>
+        <p class="text-[var(--text-secondary)] font-bold uppercase tracking-widest text-[11px] mt-4 opacity-50">No pending expertise requests found.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div *ngFor="let request of pendingRequests" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group">
-          <div class="flex items-start justify-between mb-6">
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 text-2xl font-black">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div *ngFor="let request of pendingRequests" class="bg-[var(--bg-secondary)] rounded-[2.5rem] p-8 border border-[var(--border-color)] shadow-xl shadow-black/5 hover:shadow-blue-500/10 transition-all duration-500 group relative">
+          <div class="flex items-start justify-between mb-8">
+            <div class="w-16 h-16 rounded-[1.5rem] bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-enicar-blue text-2xl font-black shadow-inner group-hover:rotate-6 transition-transform">
               {{ request.icon || '🎓' }}
             </div>
-            <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button (click)="approve(request.id)" class="p-2 rounded-xl bg-green-50 text-green-600 hover:bg-green-600 hover:text-white transition-colors">
-                <lucide-icon [name]="Check" class="w-5 h-5"></lucide-icon>
+            <div class="flex gap-2 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all duration-500">
+              <button (click)="approve(request.id)" class="p-3 rounded-xl bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-all border border-emerald-500/20">
+                <lucide-icon [img]="Check" class="w-5 h-5"></lucide-icon>
               </button>
-              <button (click)="reject(request.id)" class="p-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-colors">
-                <lucide-icon [name]="X" class="w-5 h-5"></lucide-icon>
+              <button (click)="reject(request.id)" class="p-3 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white transition-all border border-rose-500/20">
+                <lucide-icon [img]="X" class="w-5 h-5"></lucide-icon>
               </button>
             </div>
           </div>
 
-          <div class="mb-4">
-            <h3 class="text-lg font-black text-gray-900 mb-1">{{ request.skillName }}</h3>
-            <p class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">{{ request.category }}</p>
-            <p class="text-sm text-gray-600 line-clamp-3 mb-4 italic">"{{ request.description }}"</p>
+          <div class="mb-8">
+            <h3 class="text-2xl font-black text-[var(--text-primary)] tracking-tight mb-2 group-hover:text-enicar-blue transition-colors">{{ request.skillName }}</h3>
+            <p class="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-[0.2em] mb-6 inline-block bg-blue-500/5 px-4 py-1.5 rounded-lg border border-blue-500/10">
+              {{ request.category }}
+            </p>
+            <p class="text-[15px] text-[var(--text-secondary)] font-medium leading-relaxed opacity-80 line-clamp-3 italic">
+              "{{ request.description }}"
+            </p>
           </div>
 
-          <div class="pt-4 border-t border-gray-50 flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500">
-              <lucide-icon [name]="User" class="w-4 h-4"></lucide-icon>
+          <div class="pt-6 border-t border-[var(--border-color)] flex items-center gap-4 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] shadow-inner">
+              <lucide-icon [img]="User" class="w-4 h-4"></lucide-icon>
             </div>
             <div>
-              <p class="text-[10px] font-black text-gray-400 border-b border-transparent uppercase tracking-wider leading-none">Requested by</p>
-              <p class="text-xs font-bold text-gray-900">{{ request.userFullName || 'Anonymous' }}</p>
+              <p class="text-[9px] font-black text-[var(--text-secondary)] uppercase tracking-[0.25em] opacity-40 leading-none mb-1">Expert Request by</p>
+              <p class="text-xs font-black text-[var(--text-primary)] tracking-tight">{{ request.userFullName || 'Anonymous Provider' }}</p>
             </div>
           </div>
           
-          <div class="mt-6 flex gap-3">
-              <button (click)="approve(request.id)" class="flex-1 py-3 rounded-xl bg-green-600 text-white text-xs font-black uppercase tracking-widest hover:bg-green-700 transition shadow-lg shadow-green-200">Approve</button>
-              <button (click)="reject(request.id)" class="flex-1 py-3 rounded-xl bg-white text-gray-400 text-xs font-black uppercase tracking-widest border border-gray-100 hover:bg-red-50 hover:text-red-600 hover:border-red-100 transition">Reject</button>
+          <div class="flex gap-4">
+              <button (click)="approve(request.id)" class="flex-1 py-4 rounded-[1.25rem] bg-emerald-500 text-white text-[11px] font-black uppercase tracking-[0.2em] hover:scale-105 transition-all shadow-xl shadow-emerald-500/20">Grant Expertise</button>
+              <button (click)="reject(request.id)" class="flex-1 py-4 rounded-[1.25rem] bg-[var(--bg-primary)] text-[var(--text-secondary)] text-[11px] font-black uppercase tracking-[0.2em] border border-[var(--border-color)] hover:bg-rose-500 hover:text-white hover:border-rose-500 transition-all">Decline</button>
           </div>
         </div>
       </div>
     </div>
   `,
-  styles: [`
-    :host { display: block; }
-  `]
+  styles: []
 })
 export class SkillModerationComponent implements OnInit {
   readonly Check = Check;

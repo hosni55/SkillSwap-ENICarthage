@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LucideAngularModule, Globe, Building2, ShieldAlert, Database, Bell, UserCog, TrendingUp, BarChart3, Map, Plus, MoreHorizontal, ArrowUpRight, Search, Activity, LogOut, BookOpen, Users } from 'lucide-angular';
 import { AuthService } from '../../services/auth/auth.service';
-import { TranslateModule } from '@ngx-translate/core';
 import { ReportService, GlobalReportDTO } from '../../services/report.service';
 
 @Component({
@@ -12,9 +11,7 @@ import { ReportService, GlobalReportDTO } from '../../services/report.service';
   imports: [
     CommonModule,
     RouterModule,
-    LucideAngularModule,
-    TranslateModule
-  ],
+    LucideAngularModule],
   templateUrl: './platform-owner-dashboard.component.html',
   styleUrl: './platform-owner-dashboard.component.scss'
 })

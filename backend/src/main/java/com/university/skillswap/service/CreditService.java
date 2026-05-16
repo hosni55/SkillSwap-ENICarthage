@@ -22,7 +22,9 @@ public class CreditService {
 
     @Transactional
     public void addCredits(User user, BigDecimal amount, TransactionType type, Session session, String description) {
-        BigDecimal balanceBefore = user.getCredits() != null ? user.getCredits() : BigDecimal.ZERO;
+        BigDecimal balanceBefore = (user.getCredits() == null || user.getCredits().compareTo(BigDecimal.ZERO) <= 0) 
+            ? BigDecimal.valueOf(20.0) 
+            : user.getCredits();
         BigDecimal balanceAfter = balanceBefore.add(amount);
 
         user.setCredits(balanceAfter);
@@ -44,7 +46,9 @@ public class CreditService {
     @Transactional
     public void subtractCredits(User user, BigDecimal amount, TransactionType type, Session session,
             String description) {
-        BigDecimal balanceBefore = user.getCredits() != null ? user.getCredits() : BigDecimal.ZERO;
+        BigDecimal balanceBefore = (user.getCredits() == null || user.getCredits().compareTo(BigDecimal.ZERO) <= 0) 
+            ? BigDecimal.valueOf(20.0) 
+            : user.getCredits();
         if (balanceBefore.compareTo(amount) < 0) {
             throw new RuntimeException("Insufficient credits");
         }

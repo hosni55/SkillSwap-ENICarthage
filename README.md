@@ -1,89 +1,89 @@
-# 🎓 SkillSwap ENICarthage
+# 🌟 SkillSwap ENICarthage
 
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2+-6DB33F?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
-[![Angular](https://img.shields.io/badge/Angular-17+-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0+-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+![SkillSwap Logo](frontend/src/assets/logo-enicar.png)
 
-**SkillSwap** is a premium peer-to-peer knowledge exchange platform specifically designed for the **ENICarthage** (National Engineering School of Carthage) student community. It empowers students to trade technical expertise, collaborate on projects, and bridge the gap between academic theory and industry skills.
+> **Une plateforme moderne d'échange de compétences entre étudiants de l'ENICarthage.**
 
----
-
-## ✨ Key Features
-
-- **🚀 Smart Skill Discovery:** Locate tutors in seconds with advanced search and categorization.
-- **👨‍🏫 Interactive Tutor Profiles:** Beautifully designed public profiles showcasing expertise, bio, and shared skills.
-- **📅 Session Management:** Book and manage learning sessions with a built-in moderation system.
-- **💰 Credit-Based Economy:** A fair system where teaching earns you credits to learn from others.
-- **🛡️ School-Verified Identity:** Exclusive access for ENICarthage students via institutional verification.
-- **💬 Real-time Collaboration:** Integrated chat system for instant communication between peers.
-- **🎨 Premium UI/UX:** A sleek, school-themed interface (Blue & White) optimized for a professional experience.
+SkillSwap est une application web conçue pour faciliter le partage de connaissances au sein de la communauté étudiante. Basée sur un système de crédits, elle permet aux étudiants d'enseigner ce qu'ils maîtrisent en échange de points, qu'ils peuvent ensuite utiliser pour apprendre de nouvelles compétences auprès d'autres pairs.
 
 ---
 
-## 🛠️ Technology Stack
+## ✨ Fonctionnalités Clés
 
-### **Frontend (The Visual Experience)**
-- **Framework:** Angular 17 (Standalone Components)
-- **Styling:** Tailwind CSS (Custom Design System)
-- **State/Routing:** Reactive Angular Router & RXJS
-- **Internationalization:** NGX-Translate (English & French support)
+### 👨‍🎓 Pour les Étudiants
+- **Dashboard Personnel** : Vue d'ensemble des sessions à venir et solde de crédits.
+* **Système de Crédits** : Gagnez des points en enseignant, dépensez-les pour apprendre.
+* **Catalogue de Compétences** : Explorez les domaines (Informatique, Design, Langues, etc.).
+* **Messagerie Temps Réel** : Chat intégré pour organiser les sessions.
+* **Système de Réservation** : Planification fluide des sessions d'échange.
 
-### **Backend (The Engine)**
-- **Core:** Spring Boot 3.2 (Java 17)
-- **Security:** Spring Security with JWT (Stateless Authentication)
-- **Database:** MySQL with Spring Data JPA
-- **Communication:** WebSockets for real-time notifications/chat
-
----
-
-## 🏗️ Project Structure
-
-```bash
-├── backend/            # Spring Boot REST API
-│   ├── src/main/java/  # Business logic & Controllers
-│   └── pom.xml         # Maven Dependencies
-├── frontend/           # Angular Web Application
-│   ├── src/app/        # Components, Services, & Guards
-│   └── tailwind.config # Custom branding & tokens
-└── .gitignore          # Optimized for monorepo deployments
-```
+### 🛡️ Pour les Administrateurs
+- **Modération des Inscriptions** : Validation manuelle des comptes institutionnels (@enicar.ucar.tn).
+* **Contrôle Qualité** : Approbation des compétences et sessions proposées.
+* **Gestion des Litiges** : Système de résolution des conflits entre membres.
+* **Statistiques Globales** : Suivi de l'engagement par département.
 
 ---
 
-## 🚦 Getting Started
+## 🚀 Stack Technique
 
-### **Prerequisites**
+| Technologie | Usage |
+| :--- | :--- |
+| **Angular 17** | Frontend (SPA) |
+| **Spring Boot 3.2** | Backend (API REST) |
+| **MySQL 8.0** | Base de données |
+| **Tailwind CSS** | Design & UI Premium |
+| **Spring Security + JWT** | Authentification & Sécurité |
+| **WebSockets (STOMP)** | Messagerie en temps réel |
+
+---
+
+## 🛠️ Installation et Lancement
+
+### Prérequis
 - Java 17+
-- Node.js 18+ & NPM
+- Node.js 18+
 - MySQL 8.0
 
-### **1. Backend Setup**
-1. Navigate to `backend/`.
-2. Configure your database in `src/main/resources/application.properties`.
-3. Run the application:
+### Backend
+1. Naviguez dans le dossier `backend`.
+2. Configurez votre base de données dans `src/main/resources/application.properties`.
+3. Lancez l'application :
    ```bash
    mvn spring-boot:run
    ```
 
-### **2. Frontend Setup**
-1. Navigate to `frontend/`.
-2. Install dependencies:
+### Frontend
+1. Naviguez dans le dossier `frontend`.
+2. Installez les dépendances :
    ```bash
    npm install
    ```
-3. Start the development server:
+3. Lancez le serveur de développement :
    ```bash
    npm start
    ```
-   Open [http://localhost:4200](http://localhost:4200) to view the app!
+4. Accédez à l'application via `http://localhost:4200`.
 
 ---
 
-## 👥 Meet the Team
-This project is a collaborative effort by **ENICarthage** engineering students.
+## 📁 Structure du Projet
+
+```text
+SkillSwap/
+├── backend/            # API Spring Boot (Java)
+│   ├── src/main/java   # Code source Java
+│   └── src/resources   # Configuration & SQL
+├── frontend/           # Application Angular 17
+│   ├── src/app         # Composants & Services
+│   └── src/assets      # Images & Styles
+└── README.md           # Documentation du projet
+```
 
 ---
 
-## 📄 License
-Internal Education Purpose - National Engineering School of Carthage.
+## 📝 Auteurs
+- **Équipe ENICarthage** - Développement & Design.
+
+---
+*Projet réalisé dans le cadre de l'innovation pédagogique à l'ENICarthage.*

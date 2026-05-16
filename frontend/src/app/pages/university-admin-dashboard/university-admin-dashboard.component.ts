@@ -6,8 +6,8 @@ import { UserService, UserDTO } from '../../services/user.service';
 import { AuthService } from '../../services/auth/auth.service';
 import { SessionService, SessionDTO } from '../../services/session.service';
 import { StatsService } from '../../services/stats.service';
-
-import { TranslateModule } from '@ngx-translate/core';
+import { SkillService } from '../../services/skill/skill.service';
+import { forkJoin } from 'rxjs';
 
 @Component({
     selector: 'app-university-admin-dashboard',
@@ -15,9 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
     imports: [
         CommonModule,
         RouterModule,
-        LucideAngularModule,
-        TranslateModule
-    ],
+        LucideAngularModule],
     templateUrl: './university-admin-dashboard.component.html',
     styleUrl: './university-admin-dashboard.component.scss'
 })
@@ -40,17 +38,19 @@ export class UniversityAdminDashboardComponent implements OnInit {
     sessionsToModerate: SessionDTO[] = [];
     universityId?: number;
     stats = {
-        totalStudents: 1250,
+        totalStudents: 0,
         pendingApprovals: 0,
         pendingModerations: 0,
-        activeSessions: 45
+        publishedSkills: 0,
+        activeSessions: 0
     };
 
     constructor(
         private userService: UserService,
         private authService: AuthService,
         private sessionService: SessionService,
-        private statsService: StatsService
+        private statsService: StatsService,
+        private skillService: SkillService
     ) { }
 
     ngOnInit(): void {
@@ -64,13 +64,31 @@ export class UniversityAdminDashboardComponent implements OnInit {
     }
 
     loadDashboardStats() {
-        this.statsService.getAdminStats().subscribe({
+        forkJoin({
+            users: this.userService.getUsers(),
+            skills: this.skillService.getAllApprovedTeachSkills(),
+            moderation: this.sessionService.getModerationQueue(),
+            pending: this.userService.getPendingUsers()
+        }).subscribe({
             next: (data) => {
-                this.stats.totalStudents = data.totalStudents;
-                this.stats.activeSessions = data.activeSessions;
-                // Approvals and Moderations are handled by their own load methods for better reactive updates
+                // Total verified students ONLY (filtering out admins/owners)
+                this.stats.totalStudents = data.users.filter((u: UserDTO) => {
+                    const uName = (u.fullName || '').toLowerCase();
+                    const uEmail = (u.email || '').toLowerCase();
+                    const uRole = (u.role || '').toUpperCase();
+                    
+                    const isStudent = uRole === 'STUDENT' || uEmail.includes('@enicar');
+                    const isNotAdmin = !uName.includes('admin') && !uName.includes('owner') && uRole !== 'ADMIN';
+                    
+                    return u.accountStatus === 'ACTIVE' && isStudent && isNotAdmin;
+                }).length;
+                
+                this.stats.publishedSkills = data.skills.length;
+                this.stats.pendingApprovals = data.pending.length;
+                this.stats.pendingModerations = data.moderation.length;
+                this.stats.activeSessions = data.moderation.length; 
             },
-            error: (err) => console.error('Error loading admin stats', err)
+            error: (err) => console.error('Error loading dynamic admin stats', err)
         });
     }
 

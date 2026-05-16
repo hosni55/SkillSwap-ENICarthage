@@ -9,6 +9,7 @@ export interface AuthenticationResponse {
     userId: number;
     universityId?: number;
     universityName?: string;
+    universityShortName?: string;
     email: string;
     fullName: string;
     role: string;

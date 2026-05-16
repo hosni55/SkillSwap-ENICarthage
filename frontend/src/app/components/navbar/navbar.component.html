@@ -1,108 +1,216 @@
 <nav
-    class="bg-white/95 backdrop-blur-xl border-b border-slate-200 fixed top-0 left-0 right-0 z-[100] h-20 flex items-center shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 py-4">
+    class="bg-[var(--bg-secondary)]/90 border-b border-[var(--border-color)] backdrop-blur-xl fixed top-0 left-0 right-0 z-[100] h-20 flex items-center shadow-lg shadow-black/5 transition-all duration-500">
+    <div class="max-w-[1600px] mx-auto px-6 w-full">
         <div class="flex justify-between items-center h-12">
             <!-- Logo -->
-            <div class="flex items-center">
-                <a routerLink="/" class="flex items-center space-x-3 group">
+            <div class="flex items-center flex-shrink-0">
+                <a routerLink="/" class="flex items-center space-x-4 group">
                     <div
-                        class="bg-white p-1 rounded-xl shadow-sm border border-slate-100 group-hover:rotate-3 transition-transform">
-                        <img src="assets/logo-enicar.png" class="w-10 h-10 object-contain" alt="ENIC">
+                        class="bg-white p-2 rounded-2xl shadow-xl shadow-enicar-blue/10 border border-white/20 group-hover:rotate-6 transition-all duration-500 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-enicar-blue/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <img src="assets/logo-enicar.png" class="w-12 h-12 object-contain relative z-10 brightness-110" alt="ENIC">
                     </div>
                     <div>
-                        <span class="text-xl font-black text-enicar-blue tracking-tighter">SkillSwap</span>
-                        <p class="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] leading-tight">
+                        <span class="text-2xl font-black text-enicar-blue dark:text-blue-400 tracking-tighter">SkillSwap</span>
+                        <p class="text-[10px] text-[var(--text-secondary)] font-black uppercase tracking-[0.3em] leading-tight mt-0.5 opacity-80">
                             ENICarthage</p>
                     </div>
                 </a>
             </div>
 
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center space-x-6">
-                <app-language-switcher></app-language-switcher>
+            <div class="hidden lg:flex flex-1 items-center justify-end gap-3 xl:gap-8 pl-8 xl:pl-16">
                 <ng-container *ngIf="isAuthenticated$ | async; else authLinks">
-                    <!-- Global Links -->
-                    <div class="flex items-center space-x-1">
-                        <a routerLink="/dashboard" routerLinkActive="bg-blue-50 text-enicar-blue shadow-sm"
-                            class="px-4 py-2 text-sm font-black text-gray-500 hover:text-enicar-blue transition rounded-xl flex items-center space-x-2">
-                            <span>🏠</span>
-                            <span class="uppercase tracking-wider">{{ 'dashboard' | translate }}</span>
+                    <!-- Global Links (Centered relatively) -->
+                    <div class="flex items-center gap-1 bg-[var(--bg-primary)]/50 p-1 rounded-2xl border border-[var(--border-color)] shadow-inner">
+                        <a routerLink="/dashboard" routerLinkActive="bg-[var(--bg-secondary)] text-enicar-blue dark:text-blue-400 shadow-md border-[var(--border-color)]"
+                            class="px-3 xl:px-4 py-2 text-[11px] xl:text-[12px] font-black text-[var(--text-secondary)] hover:text-enicar-blue dark:hover:text-blue-400 transition-all rounded-xl flex items-center space-x-2 border border-transparent">
+                            <lucide-icon [img]="Home" class="w-4 h-4"></lucide-icon>
+                            <span class="uppercase tracking-widest">Dashboard</span>
                         </a>
-                        <a routerLink="/sessions" routerLinkActive="bg-blue-50 text-enicar-blue shadow-sm"
-                            class="px-4 py-2 text-sm font-black text-gray-500 hover:text-enicar-blue transition rounded-xl flex items-center space-x-2">
-                            <span>📅</span>
-                            <span class="uppercase tracking-wider">{{ 'sessions' | translate }}</span>
+                        <a routerLink="/sessions" routerLinkActive="bg-[var(--bg-secondary)] text-enicar-blue dark:text-blue-400 shadow-md border-[var(--border-color)]"
+                            class="px-3 xl:px-4 py-2 text-[11px] xl:text-[12px] font-black text-[var(--text-secondary)] hover:text-enicar-blue dark:hover:text-blue-400 transition-all rounded-xl flex items-center space-x-2 border border-transparent">
+                            <lucide-icon [img]="Calendar" class="w-4 h-4"></lucide-icon>
+                            <span class="uppercase tracking-widest">Sessions</span>
                         </a>
-                        <a routerLink="/teach" routerLinkActive="bg-blue-50 text-enicar-blue shadow-sm"
-                            class="px-4 py-2 text-sm font-black text-gray-500 hover:text-enicar-blue transition rounded-xl flex items-center space-x-2">
-                            <span>👨‍🏫</span>
-                            <span class="uppercase tracking-wider">{{ 'teach' | translate }}</span>
+                        <a routerLink="/teach" routerLinkActive="bg-[var(--bg-secondary)] text-enicar-blue dark:text-blue-400 shadow-md border-[var(--border-color)]"
+                            class="px-3 xl:px-4 py-2 text-[11px] xl:text-[12px] font-black text-[var(--text-secondary)] hover:text-enicar-blue dark:hover:text-blue-400 transition-all rounded-xl flex items-center space-x-2 border border-transparent">
+                            <lucide-icon [img]="Rocket" class="w-4 h-4"></lucide-icon>
+                            <span class="uppercase tracking-widest">Teach</span>
+                        </a>
+                        <a routerLink="/community" routerLinkActive="bg-[var(--bg-secondary)] text-enicar-blue dark:text-blue-400 shadow-md border-[var(--border-color)]"
+                            class="px-3 xl:px-4 py-2 text-[11px] xl:text-[12px] font-black text-[var(--text-secondary)] hover:text-enicar-blue dark:hover:text-blue-400 transition-all rounded-xl flex items-center space-x-2 border border-transparent">
+                            <lucide-icon [img]="Users" class="w-4 h-4"></lucide-icon>
+                            <span class="uppercase tracking-widest">Community</span>
                         </a>
                     </div>
 
-                    <!-- User Profile -->
-                    <div class="flex items-center space-x-4 ml-4 pl-4 border-l-2 border-gray-100">
+                    <!-- User Profile & Actions -->
+                    <div class="flex items-center space-x-4 flex-shrink-0">
+                        <!-- Notification Bell -->
+                        <div class="relative" (click)="$event.stopPropagation()">
+                            <button (click)="toggleNotifications($event)"
+                                class="p-3 rounded-2xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-enicar-blue bg-[var(--bg-primary)]/50 hover:bg-[var(--bg-secondary)] transition-all shadow-sm relative group/bell">
+                                <lucide-icon [img]="Bell" class="w-5 h-5 group-hover/bell:scale-110 transition-transform"></lucide-icon>
+                                <ng-container *ngIf="notificationService.unreadCount$ | async as count">
+                                    <span *ngIf="count > 0"
+                                        class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-[var(--bg-secondary)] animate-bounce shadow-lg">
+                                        {{ count }}
+                                    </span>
+                                </ng-container>
+                            </button>
+
+                            <!-- Notifications Dropdown -->
+                            <div *ngIf="showNotifications"
+                                class="absolute right-0 mt-5 w-[24rem] bg-[var(--bg-secondary)] rounded-[2rem] shadow-2xl border border-[var(--border-color)] z-[200] overflow-hidden animate-in fade-in slide-in-from-top-2 duration-300">
+                                
+                                <!-- Header -->
+                                <div class="px-7 py-5 border-b border-[var(--border-color)] flex items-center justify-between bg-[var(--bg-primary)]/30">
+                                    <div>
+                                        <h3 class="text-xs font-black text-[var(--text-primary)] uppercase tracking-[0.2em]">Activity</h3>
+                                        <p class="text-[10px] text-[var(--text-secondary)] font-bold mt-1">Stay updated with your network</p>
+                                    </div>
+                                    <button (click)="markAllRead()"
+                                        class="text-[10px] font-black text-enicar-blue dark:text-blue-400 hover:opacity-70 uppercase tracking-widest transition-opacity">
+                                        Mark all read
+                                    </button>
+                                </div>
+
+                                <!-- Loading -->
+                                <div *ngIf="loadingNotifications" class="px-6 py-12 flex justify-center">
+                                    <div class="w-8 h-8 border-2 border-enicar-blue/20 border-t-enicar-blue rounded-full animate-spin"></div>
+                                </div>
+
+                                <!-- Empty State -->
+                                <div *ngIf="!loadingNotifications && notifications.length === 0" class="px-8 py-14 text-center">
+                                    <div class="w-16 h-16 bg-[var(--bg-primary)] rounded-full flex items-center justify-center mx-auto mb-4 text-2xl opacity-50">🔕</div>
+                                    <p class="text-xs font-black text-[var(--text-secondary)] uppercase tracking-[0.2em]">All caught up!</p>
+                                </div>
+
+                                <!-- Notifications List -->
+                                <div *ngIf="!loadingNotifications && notifications.length > 0" class="max-h-96 overflow-y-auto custom-scrollbar">
+                                    <button *ngFor="let notif of notifications"
+                                        (click)="handleNotificationClick(notif)"
+                                        class="w-full text-left px-6 py-5 hover:bg-[var(--bg-primary)]/50 transition-colors flex items-start gap-4 border-b border-[var(--border-color)] last:border-0"
+                                        [class]="!notif.isRead ? 'bg-blue-500/5' : ''">
+                                        <!-- Icon -->
+                                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm transition-transform"
+                                            [class]="notif.isRead ? 'bg-[var(--bg-primary)] border border-[var(--border-color)]' : 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 scale-105'">
+                                            <lucide-icon [img]="getNotificationIcon(notif.type)" class="w-5 h-5"></lucide-icon>
+                                        </div>
+                                        <!-- Content -->
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-black truncate leading-tight"
+                                                [class]="notif.isRead ? 'text-[var(--text-primary)]' : 'text-enicar-blue dark:text-blue-400'">
+                                                {{ notif.title }}
+                                            </p>
+                                            <p class="text-[11px] text-[var(--text-secondary)] mt-1 line-clamp-2 font-medium leading-relaxed italic opacity-80">{{ notif.message }}</p>
+                                            <p class="text-[9px] text-[var(--text-secondary)] font-black uppercase tracking-[0.2em] mt-2 opacity-50">
+                                                {{ notif.createdAt | date:'dd/MM • HH:mm' }}
+                                            </p>
+                                        </div>
+                                        <!-- Unread dot -->
+                                        <div *ngIf="!notif.isRead" class="w-2.5 h-2.5 bg-enicar-blue dark:bg-blue-400 rounded-full flex-shrink-0 mt-2.5 shadow-lg shadow-blue-500/20"></div>
+                                    </button>
+                                </div>
+
+                                <!-- Footer -->
+                                <div class="bg-[var(--bg-primary)]/30 px-7 py-4 border-t border-[var(--border-color)]">
+                                    <a routerLink="/sessions" (click)="showNotifications = false"
+                                        class="text-[10px] font-black text-enicar-blue dark:text-blue-400 hover:underline transition-all uppercase tracking-[0.2em] block text-center">
+                                        Open Session Center →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Theme Toggle -->
+                        <button (click)="themeService.toggleTheme()"
+                            class="p-3 rounded-2xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-amber-500 bg-[var(--bg-primary)]/50 hover:bg-[var(--bg-secondary)] transition-all shadow-sm group/theme">
+                            <lucide-icon *ngIf="!themeService.isDarkMode()" [img]="Moon" class="w-5 h-5 group-hover/theme:-rotate-12 transition-transform"></lucide-icon>
+                            <lucide-icon *ngIf="themeService.isDarkMode()" [img]="Sun" class="w-5 h-5 group-hover/theme:rotate-90 transition-transform text-amber-400"></lucide-icon>
+                        </button>
+
                         <!-- Points/Credits Badge -->
                         <div
-                            class="hidden lg:flex items-center bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100">
-                            <span class="text-lg mr-2">💰</span>
-                            <span class="text-sm font-black text-enicar-blue">{{currentUser?.credits || 0}}</span>
+                            class="hidden xl:flex items-center bg-emerald-500/10 dark:bg-emerald-500/20 px-4 py-2.5 rounded-2xl border border-emerald-500/20 shadow-sm group/credits cursor-default">
+                            <lucide-icon [img]="Wallet" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 mr-2 group-hover/credits:rotate-12 transition-transform"></lucide-icon>
+                            <span class="text-sm font-black text-emerald-700 dark:text-emerald-400 tracking-tight">{{currentUser?.credits || 0}} <span class="text-[10px] opacity-60 ml-0.5 tracking-tighter">CREDITS</span></span>
                         </div>
 
                         <!-- Back to Admin Button -->
                         <a *ngIf="currentUser?.role === 'UNIVERSITY_ADMIN' || currentUser?.role === 'PLATFORM_OWNER'"
                             [routerLink]="currentUser?.role === 'PLATFORM_OWNER' ? '/admin/platform-dashboard' : '/admin/university-dashboard'"
-                            class="flex items-center gap-2 px-4 py-2 bg-[#C8102E] text-white rounded-xl text-sm font-black hover:bg-[#A50D26] transition-all shadow-lg shadow-red-500/20 active:scale-95">
-                            <lucide-icon [name]="Sparkles" class="w-4 h-4"></lucide-icon>
-                            <span class="uppercase tracking-wider">Back to Admin</span>
+                            class="flex items-center gap-2 px-5 py-2.5 bg-rose-600 text-white rounded-2xl text-xs font-black hover:bg-rose-700 transition-all shadow-lg shadow-rose-500/20 active:scale-95 group/admin">
+                            <lucide-icon [img]="Shield" class="w-4 h-4 group-hover/admin:scale-110 transition-transform"></lucide-icon>
+                            <span class="uppercase tracking-widest">Admin</span>
                         </a>
 
                         <div class="relative group">
                             <button
-                                class="flex items-center space-x-3 p-1 rounded-2xl hover:bg-gray-50 transition border border-transparent hover:border-gray-100 shadow-sm">
-                                <div
-                                    class="w-10 h-10 rounded-xl gradient-enicar flex items-center justify-center text-white font-black text-sm shadow-md overflow-hidden">
-                                    <ng-container *ngIf="currentUser?.profilePicture; else initialsFallback">
-                                        <img [src]="currentUser?.profilePicture" class="w-full h-full object-cover"
-                                            alt="Profile">
-                                    </ng-container>
-                                    <ng-template #initialsFallback>
-                                        {{userInitials}}
-                                    </ng-template>
+                                class="flex items-center space-x-3 p-1.5 rounded-[1.5rem] hover:bg-[var(--bg-primary)] transition-all border border-transparent hover:border-[var(--border-color)] shadow-sm bg-[var(--bg-secondary)] group/avatar-btn">
+                                <div class="relative">
+                                    <div class="absolute -inset-1 bg-gradient-to-tr from-enicar-blue to-purple-500 rounded-2xl blur opacity-0 group-hover:opacity-20 transition duration-500"></div>
+                                    <div class="relative w-11 h-11 rounded-2xl overflow-hidden border-2 border-[var(--bg-secondary)] shadow-sm group-hover/avatar-btn:border-enicar-blue/30 transition-all duration-300">
+                                        <!-- User Image -->
+                                        <img *ngIf="currentUser?.profilePicture" [src]="currentUser?.profilePicture" 
+                                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                             alt="Profile">
+                                        
+                                        <!-- Initial Fallback -->
+                                        <div *ngIf="!currentUser?.profilePicture" 
+                                             class="w-full h-full bg-slate-900 flex items-center justify-center text-white text-sm font-black">
+                                            {{ (currentUser?.fullName || 'S').substring(0, 1) | uppercase }}
+                                        </div>
+                                    </div>
+                                    <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-[var(--bg-secondary)] shadow-sm"></div>
                                 </div>
-                                <div class="hidden lg:block text-left pr-2">
+                                <div class="hidden lg:block text-left pr-4">
                                     <p
-                                        class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">
+                                        class="text-[9px] font-black text-[var(--text-secondary)] uppercase tracking-[0.25em] leading-none mb-1.5 opacity-60">
                                         Account</p>
-                                    <p class="text-xs font-black text-gray-900 leading-none">{{currentUser?.fullName}}
+                                    <p class="text-sm font-black text-[var(--text-primary)] leading-none truncate max-w-[120px] tracking-tight">{{currentUser?.fullName}}
                                     </p>
                                 </div>
+                                <lucide-icon [img]="ChevronDown" class="w-4 h-4 text-[var(--text-secondary)] mr-2 group-hover:rotate-180 transition-transform duration-300"></lucide-icon>
                             </button>
 
                             <!-- Dropdown -->
                             <div
-                                class="absolute right-0 mt-4 w-64 bg-white rounded-[1.5rem] shadow-2xl border border-gray-50 opacity-0 invisible group-hover:opacity-100 group-hover:translate-y-0 translate-y-2 group-hover:visible transition-all duration-300 transform origin-top-right overflow-hidden">
-                                <div class="p-6 gradient-enicar text-white">
-                                    <p class="text-sm font-black truncate">{{currentUser?.fullName}}</p>
-                                    <p class="text-xs opacity-80 truncate">{{currentUser?.email}}</p>
+                                class="absolute right-0 mt-4 w-72 bg-[var(--bg-secondary)] rounded-[2.25rem] shadow-2xl border border-[var(--border-color)] opacity-0 invisible group-hover:opacity-100 group-hover:translate-y-0 translate-y-3 group-hover:visible transition-all duration-300 transform origin-top-right overflow-hidden p-3">
+                                <div class="p-6 gradient-enicar rounded-[1.75rem] text-white flex items-center gap-4 mb-3">
+                                    <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-white/20 shadow-lg flex-shrink-0">
+                                        <img *ngIf="currentUser?.profilePicture" [src]="currentUser?.profilePicture" class="w-full h-full object-cover">
+                                        <div *ngIf="!currentUser?.profilePicture" class="w-full h-full bg-white/10 flex items-center justify-center font-black">{{ (currentUser?.fullName || 'S').substring(0, 1) | uppercase }}</div>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-black truncate leading-none mb-1.5">{{currentUser?.fullName}}</p>
+                                        <p class="text-[10px] opacity-70 truncate font-bold uppercase tracking-widest">{{currentUser?.role?.replace('_', ' ')}}</p>
+                                    </div>
                                 </div>
-                                <div class="p-3 bg-white">
+                                <div class="space-y-1">
                                     <a routerLink="/profile"
-                                        class="flex items-center space-x-3 px-4 py-3 text-sm font-black text-gray-600 hover:bg-gray-50 rounded-xl hover:text-enicar-blue transition">
-                                        <span>👤</span>
-                                        <span>{{ 'profile' | translate }}</span>
+                                        class="flex items-center space-x-4 px-5 py-4 text-xs font-black text-[var(--text-secondary)] hover:bg-[var(--bg-primary)] rounded-2xl hover:text-enicar-blue transition-all group/item">
+                                        <div class="p-2.5 bg-[var(--bg-primary)] rounded-xl group-hover/item:bg-enicar-blue group-hover/item:text-white transition-colors">
+                                            <lucide-icon [img]="User" class="w-4 h-4"></lucide-icon>
+                                        </div>
+                                        <span class="uppercase tracking-widest">Personal Profile</span>
                                     </a>
                                     <a *ngIf="currentUser?.role === 'UNIVERSITY_ADMIN' || currentUser?.role === 'PLATFORM_OWNER'"
                                         [routerLink]="currentUser?.role === 'PLATFORM_OWNER' ? '/admin/platform-dashboard' : '/admin/university-dashboard'"
-                                        class="flex items-center space-x-3 px-4 py-3 text-sm font-black text-gray-600 hover:bg-gray-50 rounded-xl hover:text-enicar-blue transition">
-                                        <span>🛡️</span>
-                                        <span>{{ 'admin' | translate }}</span>
+                                        class="flex items-center space-x-4 px-5 py-4 text-xs font-black text-[var(--text-secondary)] hover:bg-[var(--bg-primary)] rounded-2xl hover:text-rose-600 transition-all group/item">
+                                        <div class="p-2.5 bg-[var(--bg-primary)] rounded-xl group-hover/item:bg-rose-600 group-hover/item:text-white transition-colors">
+                                            <lucide-icon [img]="Shield" class="w-4 h-4"></lucide-icon>
+                                        </div>
+                                        <span class="uppercase tracking-widest">Admin Dashboard</span>
                                     </a>
-                                    <div class="h-px bg-gray-100 my-2 mx-4"></div>
+                                    <div class="h-px bg-[var(--border-color)] my-2 mx-5 opacity-50"></div>
                                     <button (click)="logout()"
-                                        class="w-full flex items-center space-x-3 px-4 py-3 text-sm font-black text-red-500 hover:bg-red-50 rounded-xl transition">
-                                        <span>🚪</span>
-                                        <span>{{ 'logout' | translate }}</span>
+                                        class="w-full flex items-center space-x-4 px-5 py-4 text-xs font-black text-rose-500 hover:bg-rose-50 rounded-2xl transition-all group/item">
+                                        <div class="p-2.5 bg-rose-50 rounded-xl group-hover/item:bg-rose-500 group-hover/item:text-white transition-colors">
+                                            <lucide-icon [img]="LogOut" class="w-4 h-4"></lucide-icon>
+                                        </div>
+                                        <span class="uppercase tracking-widest">Sign Out</span>
                                     </button>
                                 </div>
                             </div>
@@ -111,66 +219,90 @@
                 </ng-container>
 
                 <ng-template #authLinks>
-                    <div class="flex items-center space-x-2">
-                        <a routerLink="/login"
-                            class="px-6 py-2.5 text-sm font-black text-gray-600 hover:text-enicar-blue transition">{{
-                            'login' | translate }}</a>
-                        <a routerLink="/register"
-                            class="px-8 py-3 gradient-enicar text-white text-sm font-black rounded-xl hover:shadow-2xl hover-scale transition shadow-lg tracking-wider">
-                            {{ 'join' | translate | uppercase }} →
-                        </a>
+                    <!-- Guest Links -->
+                    <div class="flex items-center justify-end w-full space-x-6">
+                        <div class="flex items-center space-x-3">
+                            <a routerLink="/login"
+                                class="px-6 py-3 text-sm font-black text-[var(--text-secondary)] hover:text-enicar-blue transition-colors uppercase tracking-widest">Login</a>
+                            <a routerLink="/register"
+                                class="px-8 py-3.5 gradient-enicar text-white text-xs font-black rounded-2xl hover:shadow-2xl hover:shadow-blue-500/30 active:scale-95 transition-all shadow-lg tracking-[0.2em] uppercase">
+                                Join Community →
+                            </a>
+                        </div>
                     </div>
                 </ng-template>
             </div>
 
             <!-- Mobile menu button -->
-            <div class="md:hidden flex items-center">
+            <div class="lg:hidden flex items-center gap-4">
+                <button (click)="themeService.toggleTheme()"
+                    class="p-2.5 rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)]">
+                    <lucide-icon *ngIf="!themeService.isDarkMode()" [img]="Moon" class="w-5 h-5"></lucide-icon>
+                    <lucide-icon *ngIf="themeService.isDarkMode()" [img]="Sun" class="w-5 h-5 text-amber-400"></lucide-icon>
+                </button>
                 <button (click)="toggleMobileMenu()"
-                    class="p-3 rounded-xl bg-gray-50 text-gray-900 border border-gray-100">
-                    <span class="text-2xl">{{mobileMenuOpen ? '✕' : '☰'}}</span>
+                    class="p-3 rounded-2xl bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-color)] shadow-sm active:scale-90 transition-transform">
+                    <lucide-icon [img]="mobileMenuOpen ? X : Menu" class="w-6 h-6"></lucide-icon>
                 </button>
             </div>
         </div>
     </div>
 
-    <div *ngIf="mobileMenuOpen" class="md:hidden bg-white border-t border-gray-50 animate-fade-in">
-        <div class="px-6 pt-4 pb-12 space-y-3">
-            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl mb-4">
-                <span class="text-sm font-bold text-gray-500 uppercase tracking-widest">Language</span>
-                <app-language-switcher></app-language-switcher>
-            </div>
+    <!-- Mobile Menu Overlay -->
+    <div *ngIf="mobileMenuOpen" 
+        class="lg:hidden absolute top-20 left-0 right-0 bg-[var(--bg-secondary)]/95 backdrop-blur-2xl border-t border-[var(--border-color)] animate-in slide-in-from-top fade-in duration-300 shadow-2xl overflow-hidden">
+        <div class="px-6 pt-6 pb-12 space-y-3">
             <ng-container *ngIf="isAuthenticated$ | async; else mobileAuthLinks">
-                <a routerLink="/dashboard" (click)="toggleMobileMenu()"
-                    class="flex items-center space-x-4 p-4 rounded-2xl bg-gray-50 text-gray-900 font-black hover:bg-blue-50 hover:text-enicar-blue transition">
-                    <span class="text-xl">🏠</span>
-                    <span class="uppercase tracking-[0.1em]">{{ 'dashboard' | translate }}</span>
-                </a>
-                <a routerLink="/sessions" (click)="toggleMobileMenu()"
-                    class="flex items-center space-x-4 p-4 rounded-2xl bg-gray-50 text-gray-900 font-black hover:bg-blue-50 hover:text-enicar-blue transition">
-                    <span class="text-xl">📅</span>
-                    <span class="uppercase tracking-[0.1em]">{{ 'sessions' | translate }}</span>
-                </a>
-                <a routerLink="/teach" (click)="toggleMobileMenu()"
-                    class="flex items-center space-x-4 p-4 rounded-2xl bg-gray-50 text-gray-900 font-black hover:bg-blue-50 hover:text-enicar-blue transition">
-                    <span class="text-xl">👨‍🏫</span>
-                    <span class="uppercase tracking-[0.1em]">{{ 'teach' | translate }}</span>
-                </a>
-                <div class="pt-6 mt-6 border-t border-gray-100">
+                <div class="flex items-center gap-4 p-4 mb-4 bg-[var(--bg-primary)]/50 rounded-3xl border border-[var(--border-color)]">
+                    <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[var(--bg-secondary)] shadow-md">
+                        <img *ngIf="currentUser?.profilePicture" [src]="currentUser?.profilePicture" class="w-full h-full object-cover">
+                        <div *ngIf="!currentUser?.profilePicture" class="w-full h-full gradient-enicar flex items-center justify-center text-white font-black text-sm">
+                            {{ currentUser?.fullName?.charAt(0) }}
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-black text-[var(--text-primary)]">{{currentUser?.fullName}}</p>
+                        <p class="text-[10px] font-bold text-enicar-blue dark:text-blue-400 uppercase tracking-widest">{{currentUser?.credits}} Credits</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <a routerLink="/dashboard" (click)="toggleMobileMenu()"
+                        class="flex flex-col items-center justify-center gap-2 p-5 rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-secondary)] font-black hover:bg-blue-50/50 hover:text-enicar-blue transition-all">
+                        <lucide-icon [img]="Home" class="w-6 h-6"></lucide-icon>
+                        <span class="text-[10px] uppercase tracking-widest text-center">Dashboard</span>
+                    </a>
+                    <a routerLink="/sessions" (click)="toggleMobileMenu()"
+                        class="flex flex-col items-center justify-center gap-2 p-5 rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-secondary)] font-black hover:bg-blue-50/50 hover:text-enicar-blue transition-all">
+                        <lucide-icon [img]="Calendar" class="w-6 h-6"></lucide-icon>
+                        <span class="text-[10px] uppercase tracking-widest text-center">Sessions</span>
+                    </a>
+                    <a routerLink="/teach" (click)="toggleMobileMenu()"
+                        class="flex flex-col items-center justify-center gap-2 p-5 rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-secondary)] font-black hover:bg-blue-50/50 hover:text-enicar-blue transition-all">
+                        <lucide-icon [img]="Rocket" class="w-6 h-6"></lucide-icon>
+                        <span class="text-[10px] uppercase tracking-widest text-center">Teach</span>
+                    </a>
+                    <a routerLink="/community" (click)="toggleMobileMenu()"
+                        class="flex flex-col items-center justify-center gap-2 p-5 rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-secondary)] font-black hover:bg-blue-50/50 hover:text-enicar-blue transition-all">
+                        <lucide-icon [img]="Users" class="w-6 h-6"></lucide-icon>
+                        <span class="text-[10px] uppercase tracking-widest text-center">Community</span>
+                    </a>
+                </div>
+
+                <div class="pt-6">
                     <button (click)="logout(); toggleMobileMenu()"
-                        class="w-full flex items-center justify-center space-x-2 p-4 rounded-2xl bg-red-50 text-red-600 font-black transition">
-                        <span>🚪</span>
-                        <span class="uppercase tracking-[0.1em]">{{ 'logout' | translate }}</span>
+                        class="w-full flex items-center justify-center gap-3 p-5 rounded-[2rem] bg-rose-500/10 text-rose-500 font-black border border-rose-500/20 active:scale-95 transition-all">
+                        <lucide-icon [img]="LogOut" class="w-5 h-5"></lucide-icon>
+                        <span class="uppercase tracking-widest">Sign Out Account</span>
                     </button>
                 </div>
             </ng-container>
             <ng-template #mobileAuthLinks>
-                <div class="space-y-4">
+                <div class="space-y-4 pt-4">
                     <a routerLink="/login" (click)="toggleMobileMenu()"
-                        class="block w-full p-4 rounded-2xl bg-gray-50 text-gray-900 font-black text-center border-2 border-transparent hover:border-enicar-blue transition">{{
-                        'login' | translate | uppercase }}</a>
+                        class="block w-full p-5 rounded-3xl bg-[var(--bg-primary)] text-[var(--text-primary)] font-black text-center border border-[var(--border-color)] transition uppercase tracking-widest">Sign In</a>
                     <a routerLink="/register" (click)="toggleMobileMenu()"
-                        class="block w-full p-4 rounded-2xl gradient-enicar text-white font-black text-center shadow-xl shadow-blue-500/20 active:scale-95 transition">{{
-                        'join' | translate | uppercase }}</a>
+                        class="block w-full p-5 rounded-3xl gradient-enicar text-white font-black text-center shadow-xl shadow-blue-500/20 active:scale-95 transition uppercase tracking-widest">Join SkillSwap</a>
                 </div>
             </ng-template>
         </div>

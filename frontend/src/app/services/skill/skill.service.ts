@@ -7,18 +7,18 @@ import { map } from 'rxjs/operators';
 export interface SkillDTO {
   id: number;
   name: string;
-  title?: string; // Backend original
+  title?: string;
   description: string;
   category: string;
   credits?: number;
   userName?: string;
   userId?: number;
+  userProfilePicture?: string;
   userCount?: number;
   icon?: string;
   moderationStatus?: 'PENDING' | 'APPROVED' | 'REJECTED';
   user?: any;
   skill?: any;
-  // Support for PendingSkillDTO
   skillName?: string;
   userFullName?: string;
   userEmail?: string;
@@ -44,6 +44,7 @@ export interface TutorDTO {
   hourlyRateCredits: number;
   averageRating: number;
   description: string;
+  profilePicture?: string;
 }
 
 @Injectable({
@@ -61,7 +62,8 @@ export class SkillService {
       ...skill,
       name: skill.skillName || skill.title || (skill.skill ? skill.skill.name : (skill.name || 'Unnamed Skill')),
       category: skill.category || (skill.skill ? skill.skill.category : ''),
-      icon: skill.icon || (skill.skill ? skill.skill.icon : null)
+      icon: skill.icon || (skill.skill ? skill.skill.icon : null),
+      userProfilePicture: skill.userProfilePicture || skill.profilePicture || (skill.user ? skill.user.profilePicture : null)
     };
   }
 

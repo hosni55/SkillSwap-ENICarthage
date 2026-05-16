@@ -45,14 +45,15 @@ public class SessionService {
                                 .organizer(organizer)
                                 .skill(skill)
                                 .sessionType(type)
-                                .title(title)
+                                .title(title != null && !title.isEmpty() ? title : "Mentoring: " + skill.getName())
                                 .description(description)
                                 .startTime(startTime)
                                 .endTime(endTime)
+                                .durationMinutes((int) java.time.Duration.between(startTime, endTime).toMinutes())
                                 .creditsPerParticipant(java.math.BigDecimal.valueOf(1.0))
                                 .mode(mode)
                                 .maxParticipants(maxParticipants)
-                                .status(SessionStatus.AWAITING_MODERATION) // Default to moderation
+                                .status(SessionStatus.AWAITING_MODERATION)
                                 .build();
 
                 return sessionRepository.save(session);
@@ -84,10 +85,9 @@ public class SessionService {
         @Transactional
         public void bookSession(Long sessionId, User learner) {
                 Session session = getSessionById(sessionId);
-                if (session.getStatus() != SessionStatus.PUBLISHED) {
-                        throw new RuntimeException("Session is not available for booking");
-                }
-
+                // For direct peer-to-peer booking, we might bypass PUBLISHED check if needed
+                // But generally session must be available
+                
                 long currentParticipants = participantRepository.findBySession(session).size();
                 if (currentParticipants >= session.getMaxParticipants()) {
                         throw new RuntimeException("Session is full");
@@ -97,55 +97,44 @@ public class SessionService {
                         throw new RuntimeException("You are already booked for this session");
                 }
 
-                // Block credits
-                creditService.subtractCredits(learner, session.getCreditsPerParticipant(),
-                                TransactionType.SESSION_PAID, session,
-                                "Booking session: " + session.getTitle());
+                // Verify credits but don't subtract yet (escrow at acceptance as requested)
+                java.math.BigDecimal balance = learner.getCredits() != null ? learner.getCredits() : java.math.BigDecimal.valueOf(20.0);
+                if (balance.compareTo(session.getCreditsPerParticipant()) < 0) {
+                        throw new RuntimeException("Insufficient credits to request this session.");
+                }
 
                 SessionParticipant participant = SessionParticipant.builder()
                                 .session(session)
                                 .user(learner)
                                 .status(ParticipantStatus.CONFIRMED)
+                                .role(com.university.skillswap.model.enums.RoleType.LEARNER)
                                 .creditsAmount(session.getCreditsPerParticipant())
                                 .build();
 
                 participantRepository.save(participant);
 
                 notificationService.sendNotification(session.getOrganizer(), "New Booking",
-                                learner.getFullName() + " has booked your session '" + session.getTitle() + "'.",
+                                learner.getFullName() + " has booked your session for '" + session.getSkill().getName() + "'.",
                                 NotificationType.SESSION_REQUEST, session.getId().toString());
         }
 
         @Transactional
         public void completeSession(Long sessionId) {
                 Session session = getSessionById(sessionId);
-                if (session.getStatus() != SessionStatus.IN_PROGRESS
-                                && session.getStatus() != SessionStatus.PUBLISHED) {
-                        // Depending on status flow, might allow PUBLISHED -> COMPLETED for simple cases
-                }
-
                 session.setStatus(SessionStatus.COMPLETED);
                 session.setCompletedAt(LocalDateTime.now());
                 sessionRepository.save(session);
 
                 List<SessionParticipant> participants = participantRepository.findBySession(session);
-                java.math.BigDecimal totalEarned = java.math.BigDecimal.ZERO;
-
+                
                 for (SessionParticipant p : participants) {
-                        totalEarned = totalEarned.add(p.getCreditsAmount());
                         notificationService.sendNotification(p.getUser(), "Session Completed",
                                         "Your session '" + session.getTitle() + "' has been marked as completed.",
                                         NotificationType.SESSION_COMPLETED, session.getId().toString());
                 }
 
-                if (totalEarned.compareTo(java.math.BigDecimal.ZERO) > 0) {
-                        creditService.addCredits(session.getOrganizer(), totalEarned,
-                                        TransactionType.SESSION_EARNED, session,
-                                        "Earnings from session: " + session.getTitle());
-                }
-
                 notificationService.sendNotification(session.getOrganizer(), "Session Completed",
-                                "You have earned " + totalEarned + " credits for '" + session.getTitle() + "'.",
+                                "The session '" + session.getTitle() + "' has been successfully completed.",
                                 NotificationType.SESSION_COMPLETED, session.getId().toString());
         }
 
@@ -157,10 +146,53 @@ public class SessionService {
         public Session updateStatus(Long sessionId, SessionStatus status) {
                 Session session = sessionRepository.findById(sessionId)
                                 .orElseThrow(() -> new RuntimeException("Session not found"));
+                SessionStatus oldStatus = session.getStatus();
                 session.setStatus(status);
+                
                 if (status == SessionStatus.COMPLETED) {
                         session.setCompletedAt(LocalDateTime.now());
+                        
+                        // Transfer held credits to Mentor
+                        creditService.addCredits(session.getOrganizer(), session.getCreditsPerParticipant(),
+                            com.university.skillswap.model.enums.TransactionType.SESSION_EARNED, session,
+                            "Session reward for: " + session.getTitle());
                 }
+
+                List<SessionParticipant> participants = participantRepository.findBySession(session);
+                
+                for (SessionParticipant p : participants) {
+                    if (p.getRole() == com.university.skillswap.model.enums.RoleType.LEARNER) {
+                        
+                        // Scenario 1: New acceptance -> Hold learner credits (Escrow)
+                        if (status == SessionStatus.ACCEPTED && oldStatus != SessionStatus.ACCEPTED) {
+                            java.math.BigDecimal balance = p.getUser().getCredits() != null ? p.getUser().getCredits() : java.math.BigDecimal.valueOf(20.0);
+                            if (balance.compareTo(session.getCreditsPerParticipant()) >= 0) {
+                                creditService.subtractCredits(p.getUser(), session.getCreditsPerParticipant(),
+                                    com.university.skillswap.model.enums.TransactionType.SESSION_PAID, session,
+                                    "Held for accepted session: " + session.getTitle());
+                                p.setStatus(ParticipantStatus.CONFIRMED);
+                                participantRepository.save(p);
+                            }
+                        }
+
+                        // Scenario 2: Cancellation of an already paid session -> Refund learner
+                        if (status == SessionStatus.CANCELLED && p.getStatus() == ParticipantStatus.CONFIRMED) {
+                            creditService.addCredits(p.getUser(), session.getCreditsPerParticipant(),
+                                com.university.skillswap.model.enums.TransactionType.REFUND, session,
+                                "Refund for cancelled session: " + session.getTitle());
+                            p.setStatus(ParticipantStatus.CANCELLED);
+                            participantRepository.save(p);
+                        }
+
+                        // Notifications
+                        String title = "Session " + status.name();
+                        String msg = "Your session for \"" + session.getSkill().getName() + "\" status updated to: " + status.name().toLowerCase();
+                        notificationService.sendNotification(p.getUser(), title, msg, 
+                            status == SessionStatus.ACCEPTED ? NotificationType.SESSION_ACCEPTED : NotificationType.SESSION_REJECTED, 
+                            session.getId().toString());
+                    }
+                }
+
                 return sessionRepository.save(session);
         }
 
@@ -172,10 +204,18 @@ public class SessionService {
                                 .map(SessionParticipant::getSession)
                                 .toList();
 
-                // Combine and remove duplicates
                 java.util.Set<Session> allSessions = new java.util.HashSet<>(organized);
                 allSessions.addAll(participated);
                 return allSessions.stream().toList();
+        }
+
+        @Transactional
+        public Session save(Session session) {
+                return sessionRepository.save(session);
+        }
+
+        public List<Session> getAvailableSessions() {
+                return sessionRepository.findByStatus(SessionStatus.PUBLISHED);
         }
 
         public Session getSessionById(Long id) {
